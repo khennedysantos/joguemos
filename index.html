@@ -293,7 +293,7 @@ h3{font-size:20px}
       <span class="art">🕵️</span>
       <h3 class="display">Impostor</h3>
       <p>Todo mundo tem a mesma palavra. Menos um. Descubram quem está blefando.</p>
-      <div class="meta"><span>3–20 pessoas</span><span>10 min</span><span>726 palavras</span></div>
+      <div class="meta"><span>3–20 pessoas</span><span>10 min</span><span id="pairs-count">centenas de palavras</span></div>
       <span class="go">→</span>
     </button>
     <button class="game at" onclick="openGame('at')">
@@ -744,7 +744,10 @@ var MODES = [
 ];
 var TIMERS = [0,60,120,180,300];
 var imp = load('imp', {n:1, themes:null, mode:'dis', timer:120});
-if(!Array.isArray(imp.themes) || !imp.themes.length) imp.themes = THEMES.map(function(t){ return t.id; });
+var validIds = THEMES.map(function(t){ return t.id; });
+if(!Array.isArray(imp.themes)) imp.themes = [];
+imp.themes = imp.themes.filter(function(id){ return validIds.indexOf(id)!==-1; });
+if(!imp.themes.length) imp.themes = validIds.slice();
 var impScore = load('imp-score', {});
 var R = null; // rodada atual
 
@@ -1082,6 +1085,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEven
    INÍCIO
    ================================================================ */
 impRenderOptions(); atRenderOptions(); renderRosters();
+$('pairs-count').textContent = THEMES.reduce(function(s,t){ return s+t.pairs.length; },0)+' pares · '+THEMES.length+' temas';
 </script>
 </body>
 </html>

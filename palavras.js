@@ -1,169 +1,139 @@
-/* Banco de palavras do Impostor — joguemos.com.br */
+/* Banco de palavras do Impostor — joguemos.com.br
+   Regra de cada par: mesma categoria, coisas DIFERENTES de verdade (nada de sinônimos),
+   com algo em comum para o impostor conseguir blefar, e conhecidas por qualquer brasileiro. */
 'use strict';
 var THEMES = [
-  { id: 'lugares', name: 'Lugares', emoji: '🌍', pairs: [
-    ["Fernando de Noronha","Jericoacoara"],["Lençóis Maranhenses","Chapada Diamantina"],["Bonito","Foz do Iguaçu"],["Gramado","Campos do Jordão"],["Porto de Galinhas","Maragogi"],["Búzios","Arraial do Cabo"],["Ouro Preto","Tiradentes"],["Paraty","Ilhabela"],["Alter do Chão","Jalapão"],["Brasília","Palmas"],["Santorini","Mykonos"],["Veneza","Florença"],["Barcelona","Madri"],["Las Vegas","Miami"],["Cancún","Punta Cana"],["Bariloche","Mendoza"],["Machu Picchu","Chichén Itzá"],["Torre Eiffel","Big Ben"],["Cristo Redentor","Pão de Açúcar"],["Coliseu","Partenon"],["Muralha da China","Taj Mahal"],["Estátua da Liberdade","Golden Gate"],["Deserto do Saara","Deserto do Atacama"],["Monte Everest","Kilimanjaro"],["Polo Norte","Polo Sul"],["Havaí","Bali"],
-    ["São Paulo","Rio de Janeiro"],["Salvador","Fortaleza"],["Manaus","Belém"],
-    ["Curitiba","Porto Alegre"],["Recife","Natal"],["Maceió","Aracaju"],
-    ["Goiânia","Campo Grande"],["Teresina","São Luís"],["João Pessoa","Campina Grande"],
-    ["Florianópolis","Joinville"],["Cuiabá","Porto Velho"],["Vitória","Vila Velha"],
-    ["Uberlândia","Belo Horizonte"],["Londrina","Maringá"],["Campinas","Santos"],
-    ["Petrópolis","Niterói"],["Paris","Roma"],["Londres","Berlim"],
-    ["Tóquio","Seul"],["Nova York","Los Angeles"],["Dubai","Abu Dhabi"],
-    ["Sydney","Melbourne"],["Toronto","Vancouver"],["Moscou","São Petersburgo"],
-    ["Pequim","Xangai"],["Cairo","Alexandria"],["Buenos Aires","Montevidéu"],
-    ["Lima","Bogotá"],["Amsterdã","Bruxelas"],["Viena","Zurique"],
-    ["Oslo","Estocolmo"],["Praga","Budapeste"],["Lisboa","Porto"],
-    ["Atenas","Istambul"],["Brasil","Argentina"],["Portugal","Espanha"],
-    ["Japão","China"],["Índia","Paquistão"],["Austrália","Nova Zelândia"],
-    ["Canadá","Estados Unidos"],["França","Itália"],["Alemanha","Áustria"],
-    ["México","Colômbia"],["Peru","Chile"],["Egito","Marrocos"],
-    ["Nigéria","Gana"],["África do Sul","Quênia"],["Coreia do Sul","Coreia do Norte"],
-    ["Suécia","Noruega"],["Grécia","Turquia"],["Indonésia","Malásia"],["Cuba","Jamaica"]
-  ]},
-  { id: 'comidas', name: 'Comidas', emoji: '🍔', pairs: [
-    ["Quibe","Esfiha"],["Pão francês","Pão de forma"],["Cuscuz","Polenta"],["Baião de dois","Arroz carreteiro"],["Escondidinho","Bobó"],["Moqueca","Caldeirada"],["Farofa","Pirão"],["Canjica","Arroz-doce"],["Pé de moleque","Paçoca"],["Cocada","Queijadinha"],["Goiabada","Marmelada"],["Doce de leite","Doce de abóbora"],["Bolo de milho","Bolo de fubá"],["Panetone","Chocotone"],["Croquete","Bolinha de queijo"],["Estrogonofe","Fricassê"],["Nhoque","Ravióli"],["Espaguete","Talharim"],["Picanha","Maminha"],["Alcatra","Contrafilé"],["Costela","Cupim"],["Linguiça","Calabresa"],["Torresmo","Bacon"],["Salame","Presunto"],["Queijo minas","Queijo coalho"],["Mussarela","Provolone"],["Manteiga","Margarina"],["Omelete","Ovo mexido"],["Feijão tropeiro","Tutu de feijão"],["Vaca atolada","Carne de panela"],["Camarão","Lagosta"],["Ostra","Marisco"],["Atum","Sardinha"],["X-burguer","X-salada"],["Pipoca doce","Pipoca salgada"],["Algodão doce","Maçã do amor"],["Ketchup","Mostarda"],["Azeite","Vinagre"],["Coentro","Salsinha"],["Canela","Cravo"],["Açúcar","Adoçante"],
-    ["Pão de queijo","Coxinha"],["Brigadeiro","Beijinho"],["Feijoada","Mocotó"],
-    ["Acarajé","Vatapá"],["Tapioca","Beiju"],["Carne de sol","Carne seca"],
-    ["Pamonha","Curau"],["Churrasco","Espetinho"],["Bauru","Misto quente"],
-    ["Empada","Empadão"],["Pastel","Enroladinho"],["Pudim","Quindim"],
-    ["Bolo de rolo","Bolo de cenoura"],["Pizza","Lasanha"],["Sushi","Temaki"],
-    ["Hambúrguer","Cachorro-quente"],["Tacos","Burritos"],["Ramen","Udon"],
-    ["Paella","Risoto"],["Kebab","Shawarma"],["Croissant","Brioche"],
-    ["Gyoza","Dumpling"],["Curry","Masala"],["Fondue","Raclette"],
-    ["Crepe","Waffle"],["Falafel","Hummus"],["Tempura","Katsu"],
-    ["Ceviche","Tiradito"],["Sorvete","Gelatina"],["Bolo","Torta"],
-    ["Brownie","Blondie"],["Pudim","Mousse"],["Churros","Picolé"],
-    ["Donut","Sonho"],["Cheesecake","Tiramisu"],["Trufa","Bombom"],
-    ["Arroz","Macarrão"],["Bolinho de bacalhau","Bolinho de arroz"]
-  ]},
-  { id: 'bebidas', name: 'Bebidas', emoji: '🥤', pairs: [
-    ["Guaraná","Tubaína"],["Coca-Cola","Pepsi"],["Sprite","Fanta"],["Red Bull","Monster"],["Gatorade","Powerade"],["Toddy","Nescau"],["Café com leite","Pingado"],["Chocolate quente","Café mocha"],["Caldo de cana","Suco de caju"],["Vinho tinto","Vinho branco"],["Cerveja artesanal","Chope"],["Gin tônica","Aperol Spritz"],["Margarita","Mojito"],["Piña colada","Daiquiri"],["Vermute","Campari"],["Sangria","Clericot"],["Quentão","Vinho quente"],["Suco de acerola","Suco de goiaba"],["Suco de cajá","Suco de cupuaçu"],["Café gelado","Frappuccino"],["Chá de camomila","Chá de hortelã"],["Chá verde","Chá preto"],["Leite integral","Leite desnatado"],["Capeta","Rabo de galo"],
-    ["Café","Chá"],["Cerveja","Vinho"],["Caipirinha","Batida"],
-    ["Suco de laranja","Suco de uva"],["Refrigerante","Água com gás"],
-    ["Whisky","Conhaque"],["Vodka","Gin"],["Champanhe","Espumante"],
-    ["Água de coco","Água mineral"],["Leite","Iogurte"],
-    ["Smoothie","Vitamina"],["Cappuccino","Latte"],["Expresso","Coado"],
-    ["Limonada","Suíça"],["Kombucha","Kefir"],["Energético","Isotônico"],
-    ["Mate","Chimarrão"],["Rum","Cachaça"],["Saquê","Soju"],["Licor","Amaretto"]
-  ]},
-  { id: 'animais', name: 'Animais', emoji: '🦁', pairs: [
-    ["Capivara","Anta"],["Tamanduá","Tatu"],["Bicho-preguiça","Coala"],["Onça-pintada","Jaguatirica"],["Mico-leão","Sagui"],["Arara","Tucano"],["Bem-te-vi","Sabiá"],["João-de-barro","Beija-flor"],["Urubu","Corvo"],["Coruja","Morcego"],["Gavião","Carcará"],["Galinha","Pata"],["Galo","Peru"],["Pavão","Faisão"],["Avestruz","Ema"],["Cavalo","Burro"],["Vaca","Cabra"],["Porco","Javali"],["Ouriço","Porco-espinho"],["Lontra","Ariranha"],["Polvo","Lula"],["Caranguejo","Siri"],["Estrela-do-mar","Ouriço-do-mar"],["Piranha","Tucunaré"],["Pirarucu","Tambaqui"],["Lagarto","Lagartixa"],["Jiboia","Sucuri"],["Caracol","Lesma"],["Minhoca","Centopeia"],["Grilo","Gafanhoto"],["Joaninha","Besouro"],["Libélula","Vaga-lume"],["Carrapato","Pulga"],
-    ["Gato","Cachorro"],["Hamster","Porquinho-da-índia"],["Papagaio","Calopsita"],
-    ["Coelho","Chinchila"],["Peixe dourado","Beta"],["Tartaruga","Jabuti"],
-    ["Iguana","Camaleão"],["Canário","Periquito"],["Leão","Tigre"],
-    ["Elefante","Hipopótamo"],["Girafa","Zebra"],["Lobo","Raposa"],
-    ["Urso","Panda"],["Crocodilo","Jacaré"],["Tubarão","Baleia"],
-    ["Águia","Falcão"],["Gorila","Chimpanzé"],["Leopardo","Guepardo"],
-    ["Rinoceronte","Búfalo"],["Flamingo","Cegonha"],["Pinguim","Foca"],
-    ["Cobra","Víbora"],["Aranha","Escorpião"],["Borboleta","Mariposa"],
-    ["Formiga","Abelha"],["Sapo","Rã"],["Golfinho","Orca"],["Camelo","Lhama"]
-  ]},
-  { id: 'esportes', name: 'Esportes', emoji: '⚽', pairs: [
-    ["Flamengo","Corinthians"],["Palmeiras","São Paulo"],["Grêmio","Internacional"],["Copa do Mundo","Olimpíadas"],["Libertadores","Champions League"],["Pênalti","Falta"],["Escanteio","Lateral"],["Goleiro","Zagueiro"],["Atacante","Meia"],["Árbitro","Bandeirinha"],["Futsal","Society"],["Futevôlei","Altinha"],["Vôlei de praia","Beach tennis"],["Frescobol","Peteca"],["Tênis de mesa","Padel"],["Crossfit","Musculação"],["Pilates","Yoga"],["Zumba","Fit dance"],["Muay thai","Kickboxing"],["Jiu-jitsu","Karatê"],["Taekwondo","Kung fu"],["Capoeira","Parkour"],["Rapel","Tirolesa"],["Stand up paddle","Caiaque"],["Jet ski","Lancha"],["Kart","Fórmula 1"],["Rally","Stock car"],["Hipismo","Rodeio"],["Vaquejada","Cavalgada"],["Boliche","Dardos"],["Nado sincronizado","Saltos ornamentais"],["Mountain bike","BMX"],["Ginástica rítmica","Ginástica artística"],["Salto em distância","Salto triplo"],
-    ["Futebol","Vôlei"],["Basquete","Handebol"],["Natação","Polo aquático"],
-    ["Tênis","Badminton"],["Boxe","Judô"],["Ciclismo","Triatlo"],
-    ["Ginástica","Patinação artística"],["Surfe","Bodyboard"],
-    ["Esqui","Snowboard"],["Atletismo","Corrida de rua"],
-    ["Rugby","Futebol americano"],["Golfe","Polo"],["Esgrima","Luta livre"],
-    ["Canoagem","Remo"],["Salto com vara","Salto em altura"],
-    ["Arco e flecha","Tiro ao alvo"],["Skate","Patins"],
-    ["Beisebol","Softbol"],["Críquete","Hóquei"],["Paraquedismo","Asa-delta"],
-    ["Escalada","Alpinismo"],["Mergulho","Snorkel"],["Motocross","Enduro"],
-    ["Kitesurf","Windsurf"],["Xadrez","Damas"],["Sinuca","Pebolim"]
-  ]},
-  { id: 'profissoes', name: 'Profissões', emoji: '💼', pairs: [
-    ["Juiz","Delegado"],["Senador","Deputado"],["Prefeito","Governador"],["Padre","Pastor"],["Garçom","Barman"],["Padeiro","Confeiteiro"],["Açougueiro","Peixeiro"],["Cabeleireiro","Barbeiro"],["Manicure","Esteticista"],["Costureira","Alfaiate"],["Motorista","Cobrador"],["Caminhoneiro","Motoboy"],["Taxista","Mototaxista"],["Agricultor","Pecuarista"],["Pescador","Marinheiro"],["Jardineiro","Paisagista"],["Porteiro","Zelador"],["Gerente","Supervisor"],["Estagiário","Trainee"],["Carteiro","Entregador"],["Cirurgião","Anestesista"],["Pediatra","Geriatra"],["Cardiologista","Neurologista"],["Dermatologista","Oftalmologista"],["Nutricionista","Personal trainer"],["Físico","Químico"],["Historiador","Geógrafo"],["Tradutor","Intérprete"],["Apresentador","Repórter"],["Cantor","Compositor"],["Bailarino","Coreógrafo"],["Mágico","Palhaço"],["Tatuador","Piercer"],["Youtuber","Streamer"],["Influencer","Blogueiro"],
-    ["Médico","Enfermeiro"],["Professor","Diretor"],["Bombeiro","Policial"],
-    ["Dentista","Fonoaudiólogo"],["Arquiteto","Engenheiro"],
-    ["Advogado","Promotor"],["Jornalista","Editor"],["Chef","Cozinheiro"],
-    ["Piloto","Comissário de bordo"],["Astronauta","Cosmonauta"],
-    ["Veterinário","Zootecnista"],["Psicólogo","Psiquiatra"],
-    ["Fisioterapeuta","Quiroprata"],["Farmacêutico","Biomédico"],
-    ["Ator","Dublador"],["Músico","DJ"],["Fotógrafo","Cinegrafista"],
-    ["Designer","Ilustrador"],["Programador","Analista de sistemas"],
-    ["Economista","Contador"],["Pedreiro","Carpinteiro"],["Eletricista","Encanador"]
-  ]},
-  { id: 'tech', name: 'Tech & Apps', emoji: '📱', pairs: [
-    ["Gmail","Outlook"],["Word","Google Docs"],["Excel","Planilhas Google"],["PowerPoint","Canva"],["Photoshop","Lightroom"],["Steam","Epic Games"],["Free Fire","PUBG"],["Fortnite","Call of Duty"],["Minecraft","Roblox"],["FIFA","PES"],["League of Legends","Dota 2"],["Counter-Strike","Valorant"],["GTA","Red Dead Redemption"],["Mario","Sonic"],["Nintendo","Sega"],["Wi-Fi","Bluetooth"],["Carregador","Power bank"],["Pendrive","HD externo"],["Impressora","Scanner"],["Roteador","Modem"],["Webcam","Microfone"],["Linux","Windows"],["Discord","Skype"],["Waze","Google Maps"],["Tinder","Bumble"],["Mercado Livre","OLX"],["Nubank","Inter"],["PicPay","Mercado Pago"],["Pix","TED"],["Bitcoin","Ethereum"],["ChatGPT","Gemini"],["QR Code","Código de barras"],["Emoji","Figurinha"],["Stories","Reels"],
-    ["Celular","Tablet"],["Notebook","Computador"],["Netflix","Prime Video"],
-    ["Instagram","TikTok"],["WhatsApp","Telegram"],["Google","Bing"],
-    ["Apple","Samsung"],["Spotify","Deezer"],["Uber","99"],
-    ["PlayStation","Xbox"],["Android","iPhone"],["Twitter","Threads"],
-    ["YouTube","Twitch"],["Zoom","Google Meet"],["Airbnb","Booking"],
-    ["Chrome","Firefox"],["Alexa","Siri"],["Reddit","Quora"],
-    ["Pinterest","Tumblr"],["iFood","Rappi"],["Shopee","AliExpress"],
-    ["Mouse","Teclado"],["Fone de ouvido","Caixa de som"],["Drone","Câmera"]
-  ]},
-  { id: 'cultura', name: 'Música & Cultura', emoji: '🎵', pairs: [
-    ["Piseiro","Arrocha"],["Brega","Tecnobrega"],["K-pop","J-pop"],["Flauta","Gaita"],["Berimbau","Atabaque"],["Pandeiro","Tamborim"],["Cavaquinho","Banjo"],["Zabumba","Triângulo"],["Cuíca","Reco-reco"],["Sitcom","Dorama"],["Stand-up","Esquete"],["Oscar","Grammy"],["Marvel","DC"],["Harry Potter","Senhor dos Anéis"],["Star Wars","Star Trek"],["Naruto","One Piece"],["Dragon Ball","Cavaleiros do Zodíaco"],["Pokémon","Digimon"],["Turma da Mônica","Menino Maluquinho"],["Chaves","Chapolin"],["Tom e Jerry","Pica-Pau"],["Branca de Neve","Cinderela"],["Chapeuzinho Vermelho","João e Maria"],["Saci","Curupira"],["Iara","Boitatá"],["Mula sem cabeça","Lobisomem"],["Samba-enredo","Marchinha"],["Cordel","Repente"],["Bumba meu boi","Boi-bumbá"],["Quadrilha","Xaxado"],["Balé","Sapateado"],["Coral","Orquestra"],
-    ["Rock","Metal"],["Samba","Pagode"],["Forró","Xote"],
-    ["Funk","Trap"],["MPB","Bossa nova"],["Reggae","Dancehall"],
-    ["Pop","R&B"],["Jazz","Blues"],["Clássica","Ópera"],
-    ["Sertanejo","Country"],["Eletrônica","House"],["Hip hop","Rap"],
-    ["Punk","Hardcore"],["Gospel","Soul"],["Axé","Frevo"],
-    ["Maracatu","Afoxé"],["Salsa","Cúmbia"],["Tango","Milonga"],
-    ["Guitarra","Violão"],["Piano","Teclado"],["Bateria","Percussão"],
-    ["Violino","Viola"],["Trompete","Trombone"],["Saxofone","Clarinete"],
-    ["Harpa","Cítara"],["Acordeon","Sanfona"],["Comédia","Drama"],
-    ["Terror","Suspense"],["Ação","Aventura"],["Animação","Anime"],
-    ["Documentário","Reportagem"],["Ficção científica","Fantasia"],
-    ["Minissérie","Novela"],["Reality show","Talk show"],
-    ["Romance","Conto"],["Poesia","Crônica"],["Biografia","Autobiografia"],
-    ["HQ","Mangá"],["Teatro","Dança"],["Pintura","Escultura"],
-    ["Fotografia","Cinema"],["Grafite","Mural"],["Aquarela","Guache"],
-    ["Cerâmica","Argila"],["Origami","Kirigami"]
-  ]},
-  { id: 'casa', name: 'Casa & Objetos', emoji: '🏠', pairs: [
-    ["Panela","Frigideira"],["Panela de pressão","Caçarola"],["Garfo","Colher"],["Prato","Tigela"],["Copo","Xícara"],["Escorredor","Peneira"],["Concha","Escumadeira"],["Abridor de latas","Saca-rolhas"],["Rodo","Esfregão"],["Esponja","Palha de aço"],["Detergente","Sabão em pó"],["Amaciante","Alvejante"],["Abajur","Lustre"],["Tapete","Capacho"],["Cortina","Persiana"],["Almofada","Travesseiro"],["Edredom","Cobertor"],["Lençol","Fronha"],["Escova de dentes","Fio dental"],["Pasta de dente","Enxaguante bucal"],["Shampoo","Condicionador"],["Perfume","Desodorante"],["Pente","Escova de cabelo"],["Secador","Chapinha"],["Martelo","Marreta"],["Chave de fenda","Chave philips"],["Alicate","Chave inglesa"],["Furadeira","Parafusadeira"],["Prego","Parafuso"],["Interruptor","Tomada"],["Pilha","Bateria"],["Guarda-chuva","Sombrinha"],
-    ["Geladeira","Freezer"],["Fogão","Forno"],["Máquina de lavar","Secadora"],
-    ["Ar-condicionado","Ventilador"],["Televisão","Projetor"],
-    ["Micro-ondas","Airfryer"],["Aspirador","Vassoura"],
-    ["Liquidificador","Processador"],["Cafeteira","Chaleira"],
-    ["Ferro de passar","Vaporizador"],["Sofá","Poltrona"],
-    ["Cama","Colchão"],["Mesa de jantar","Mesa de centro"],
-    ["Guarda-roupa","Cômoda"],["Estante","Armário"],["Cadeira","Banco"],
-    ["Cabeceira","Criado-mudo"],["Espelho","Quadro"],["Sala de estar","Sala de jantar"],
-    ["Quarto","Suíte"],["Banheiro","Lavabo"],["Cozinha","Copa"],
-    ["Garagem","Quintal"],["Varanda","Terraço"],["Piscina","Banheira"],
-    ["Mochila","Maleta"],["Caneta","Lápis"],["Caderno","Agenda"],
-    ["Tesoura","Estilete"],["Régua","Compasso"],["Tênis","Sandália"],
-    ["Camiseta","Blusa"],["Calça jeans","Calça social"],["Vestido","Saia"],
-    ["Terno","Blazer"],["Biquíni","Maiô"],["Casaco","Sobretudo"],
-    ["Boné","Chapéu"],["Óculos de sol","Óculos de grau"],["Relógio","Pulseira"]
-  ]},
-  { id: 'natureza', name: 'Natureza', emoji: '🌿', pairs: [
-    ["Duna","Falésia"],["Lagoa","Açude"],["Riacho","Igarapé"],["Ilha","Península"],["Cerrado","Caatinga"],["Mata Atlântica","Amazônia"],["Pampa","Pantanal"],["Manguezal","Restinga"],["Eucalipto","Seringueira"],["Pau-brasil","Jacarandá"],["Castanheira","Açaizeiro"],["Buriti","Babaçu"],["Açaí","Juçara"],["Cupuaçu","Bacuri"],["Murici","Cajá"],["Seriguela","Umbu"],["Pequi","Jenipapo"],["Graviola","Fruta-do-conde"],["Pitanga","Acerola"],["Carambola","Caqui"],["Lichia","Pitaya"],["Romã","Figo"],["Damasco","Pêssego"],["Limão","Lima"],["Coco","Dendê"],["Quiabo","Jiló"],["Maxixe","Chuchu"],["Rabanete","Nabo"],["Champignon","Shimeji"],["Hortênsia","Azaleia"],["Jasmim","Dama-da-noite"],["Copo-de-leite","Lírio"],["Vitória-régia","Lótus"],["Mandacaru","Xique-xique"],["Musgo","Líquen"],["Nascer do sol","Pôr do sol"],
-    ["Praia","Cachoeira"],["Montanha","Serra"],["Floresta","Selva"],
-    ["Deserto","Savana"],["Rio","Lago"],["Oceano","Mar"],
-    ["Vulcão","Gêiser"],["Caverna","Gruta"],["Pântano","Mangue"],
-    ["Planície","Vale"],["Chuva","Garoa"],["Trovão","Relâmpago"],
-    ["Tornado","Furacão"],["Neve","Granizo"],["Neblina","Névoa"],
-    ["Terremoto","Tsunami"],["Eclipse solar","Eclipse lunar"],
-    ["Aurora boreal","Via Láctea"],["Rosa","Tulipa"],["Girassol","Margarida"],
-    ["Orquídea","Bromélia"],["Cacto","Suculenta"],["Bambu","Palmeira"],
-    ["Ipê amarelo","Ipê roxo"],["Mangueira","Jabuticabeira"],
-    ["Pinheiro","Cipreste"],["Samambaia","Avenca"],["Lavanda","Alecrim"],
-    ["Manga","Mamão"],["Abacaxi","Caju"],["Uva","Amora"],
-    ["Morango","Framboesa"],["Banana","Banana-da-terra"],["Laranja","Tangerina"],
-    ["Melancia","Melão"],["Maçã","Pera"],["Kiwi","Maracujá"],
-    ["Abacate","Goiaba"],["Cenoura","Beterraba"],["Batata","Inhame"],
-    ["Alface","Rúcula"],["Brócolis","Couve-flor"],["Abobrinha","Pepino"],
-    ["Cebola","Alho-poró"],["Mandioca","Batata-doce"],["Espinafre","Couve"],
-    ["Lua","Sol"],["Estrela","Cometa"],["Planeta","Satélite"]
-  ]},
-  { id: 'festas', name: 'Festas & Jogos', emoji: '🎉', pairs: [
-    ["Arraial","Quermesse"],["Fogueira","Fogos de artifício"],["Confete","Serpentina"],["Pau de sebo","Corrida de saco"],["Pescaria","Argolas"],["Bingo","Rifa"],["Stop","Imagem e ação"],["Twister","Estátua"],["Telefone sem fio","Batata quente"],["Cabra-cega","Vivo ou morto"],["Elefante colorido","Seu mestre mandou"],["Cinco Marias","Elástico"],["Ioiô","Pião"],["Bambolê","Perna de pau"],["Cubo mágico","Tangram"],["Jogo da velha","Jogo da memória"],["Ludo","Trilha"],["Batalha naval","Cara a cara"],["Jenga","Pega-varetas"],["Paciência","Campo minado"],["Festa à fantasia","Baile de máscaras"],["Luau","Festa na piscina"],["Chá de bebê","Chá de panela"],["Bodas de prata","Bodas de ouro"],["Paintball","Airsoft"],["Parque de diversões","Circo"],["Montanha-russa","Roda-gigante"],["Carrossel","Trem fantasma"],["Pula-pula","Piscina de bolinhas"],["Zoológico","Aquário"],
-    ["Carnaval","Festa Junina"],["Natal","Ano Novo"],["Páscoa","Dia das Crianças"],
-    ["Aniversário","Formatura"],["Casamento","Noivado"],["Batizado","Crisma"],
-    ["Réveillon","Virada"],["Halloween","Dia das Bruxas"],
-    ["Festa do pijama","Acampamento"],["Churrasco","Piquenique"],
-    ["Pôquer","Blackjack"],["Banco Imobiliário","War"],
-    ["Uno","Truco"],["Dominó","Mahjong"],["Videogame","Fliperama"],
-    ["RPG de mesa","Card game"],["Escape room","Caça ao tesouro"],
-    ["Caça-palavras","Palavras cruzadas"],["Sudoku","Quebra-cabeça"],
-    ["Karaokê","Dança das cadeiras"],["Mímica","Forca"],
-    ["Esconde-esconde","Pega-pega"],["Queimada","Taco"],
-    ["Pipa","Bola de gude"],["Amarelinha","Pular corda"]
-  ]}
+{ id:'comidas', name:'Comidas', emoji:'🍔', pairs:[
+  ["Pizza","Hambúrguer"],["Coxinha","Pastel"],["Pão de queijo","Pão francês"],["Feijoada","Churrasco"],
+  ["Lasanha","Macarrão"],["Sushi","Yakisoba"],["Tapioca","Cuscuz"],["Cachorro-quente","Misto quente"],
+  ["Omelete","Panqueca"],["Batata frita","Pipoca"],["Esfiha","Quibe"],["Salada","Sopa"],
+  ["Bife","Frango assado"],["Peixe frito","Camarão"],["Farofa","Vinagrete"],["Arroz","Feijão"],
+  ["Miojo","Lasanha congelada"],["Strogonoff","Galinhada"],["Escondidinho","Purê de batata"],["Ketchup","Maionese"],
+  ["Queijo","Presunto"],["Bacon","Linguiça"],["Nuggets","Salsicha"],["Baião de dois","Feijão tropeiro"],
+  ["Picanha","Costela"],["Mortadela","Salame"],["Requeijão","Manteiga"],["Acarajé","Empada"],
+  ["Pamonha","Milho cozido"],["Torrada","Biscoito de polvilho"]
+]},
+{ id:'doces', name:'Doces', emoji:'🍫', pairs:[
+  ["Brigadeiro","Beijinho"],["Pudim","Gelatina"],["Sorvete","Açaí"],["Bolo de chocolate","Torta de limão"],
+  ["Paçoca","Pé de moleque"],["Chocolate","Chiclete"],["Pirulito","Algodão doce"],["Churros","Sonho"],
+  ["Donut","Cupcake"],["Brownie","Cookie"],["Goiabada","Doce de leite"],["Cocada","Quindim"],
+  ["Panetone","Ovo de Páscoa"],["Pipoca doce","Maçã do amor"],["Waffle","Crepe"],["Cheesecake","Pavê"],
+  ["Nutella","Leite condensado"],["Mousse","Petit gâteau"],["Bala de goma","Jujuba"],["Chantilly","Granulado"]
+]},
+{ id:'bebidas', name:'Bebidas', emoji:'🥤', pairs:[
+  ["Café","Chá"],["Cerveja","Vinho"],["Coca-Cola","Guaraná"],["Suco de laranja","Limonada"],
+  ["Água de coco","Caldo de cana"],["Achocolatado","Iogurte"],["Caipirinha","Quentão"],["Energético","Isotônico"],
+  ["Milk-shake","Vitamina de banana"],["Chimarrão","Chá gelado"],["Água com gás","Refrigerante"],["Espumante","Whisky"],
+  ["Vodka","Cachaça"],["Cappuccino","Chocolate quente"]
+]},
+{ id:'frutas', name:'Frutas e Verduras', emoji:'🍓', pairs:[
+  ["Banana","Maçã"],["Morango","Cereja"],["Melancia","Melão"],["Laranja","Limão"],
+  ["Abacaxi","Manga"],["Uva","Jabuticaba"],["Coco","Abacate"],["Mamão","Goiaba"],
+  ["Maracujá","Kiwi"],["Pera","Pêssego"],["Caju","Acerola"],["Cenoura","Beterraba"],
+  ["Tomate","Pimentão"],["Alface","Couve"],["Batata","Mandioca"],["Cebola","Alho"],
+  ["Milho","Ervilha"],["Abóbora","Chuchu"],["Pepino","Abobrinha"],["Brócolis","Couve-flor"],
+  ["Pimenta","Gengibre"],["Jaca","Pitaya"]
+]},
+{ id:'animais', name:'Animais', emoji:'🦁', pairs:[
+  ["Cachorro","Gato"],["Leão","Tigre"],["Elefante","Girafa"],["Cavalo","Zebra"],
+  ["Vaca","Porco"],["Galinha","Pato"],["Tubarão","Golfinho"],["Baleia","Polvo"],
+  ["Sapo","Tartaruga"],["Cobra","Jacaré"],["Macaco","Bicho-preguiça"],["Urso","Panda"],
+  ["Coruja","Morcego"],["Papagaio","Tucano"],["Abelha","Borboleta"],["Formiga","Barata"],
+  ["Aranha","Escorpião"],["Mosquito","Mosca"],["Coelho","Hamster"],["Ovelha","Cabra"],
+  ["Capivara","Tamanduá"],["Onça","Lobo"],["Camelo","Canguru"],["Pinguim","Foca"],
+  ["Minhoca","Lagarta"],["Galo","Peru"],["Rato","Esquilo"],["Caranguejo","Lagosta"],
+  ["Águia","Urubu"],["Joaninha","Vaga-lume"]
+]},
+{ id:'profissoes', name:'Profissões', emoji:'💼', pairs:[
+  ["Médico","Dentista"],["Bombeiro","Policial"],["Piloto de avião","Motorista de ônibus"],["Padeiro","Açougueiro"],
+  ["Cabeleireiro","Manicure"],["Garçom","Cozinheiro"],["Jogador de futebol","Técnico"],["Pedreiro","Pintor de parede"],
+  ["Eletricista","Encanador"],["Advogado","Juiz"],["Veterinário","Pediatra"],["Enfermeiro","Farmacêutico"],
+  ["Ator","Cantor"],["Youtuber","Jornalista"],["Fotógrafo","Desenhista"],["Astronauta","Mergulhador"],
+  ["Carteiro","Entregador de app"],["Mágico","Palhaço"],["Agricultor","Pescador"],["Arquiteto","Engenheiro"],
+  ["Caixa de supermercado","Frentista"],["Detetive","Espião"],["Salva-vidas","Surfista"],["Programador","Designer"],
+  ["Barbeiro","Tatuador"],["Professor","Bibliotecário"]
+]},
+{ id:'lugares', name:'Lugares', emoji:'📍', pairs:[
+  ["Praia","Piscina"],["Cinema","Teatro"],["Escola","Biblioteca"],["Hospital","Farmácia"],
+  ["Shopping","Feira"],["Supermercado","Padaria"],["Academia","Parque"],["Aeroporto","Rodoviária"],
+  ["Zoológico","Fazenda"],["Restaurante","Bar"],["Banco","Correios"],["Hotel","Acampamento"],
+  ["Estádio","Autódromo"],["Parque de diversões","Circo"],["Museu","Aquário"],["Delegacia","Tribunal"],
+  ["Posto de gasolina","Lava-jato"],["Sorveteria","Pizzaria"],["Banheiro","Cozinha"],["Quarto","Sala"],
+  ["Elevador","Escada rolante"],["Igreja","Salão de festas"]
+]},
+{ id:'mundo', name:'Cidades e Países', emoji:'🌍', pairs:[
+  ["Brasil","Argentina"],["Portugal","Espanha"],["Estados Unidos","Canadá"],["Japão","China"],
+  ["França","Itália"],["Alemanha","Inglaterra"],["México","Egito"],["Rio de Janeiro","São Paulo"],
+  ["Salvador","Recife"],["Paris","Londres"],["Nova York","Las Vegas"],["Cristo Redentor","Estátua da Liberdade"],
+  ["Torre Eiffel","Big Ben"],["Pirâmides do Egito","Muralha da China"],["Amazônia","Pantanal"],["Fernando de Noronha","Gramado"],
+  ["Foz do Iguaçu","Lençóis Maranhenses"],["Polo Norte","Deserto do Saara"],["Havaí","Alasca"],["Disney","Hollywood"]
+]},
+{ id:'esportes', name:'Esportes', emoji:'⚽', pairs:[
+  ["Futebol","Vôlei"],["Basquete","Handebol"],["Natação","Surfe"],["Tênis","Pingue-pongue"],
+  ["Boxe","Judô"],["Corrida","Ciclismo"],["Skate","Patins"],["Golfe","Sinuca"],
+  ["Fórmula 1","Motocross"],["Yoga","Musculação"],["Paraquedismo","Bungee jump"],["Pescaria","Acampar"],
+  ["Goleiro","Juiz de futebol"],["Pênalti","Escanteio"],["Copa do Mundo","Olimpíadas"],["Capoeira","Jiu-jitsu"],
+  ["Ginástica","Balé"],["Boliche","Dardos"],["Mergulho","Rafting"],["Medalha","Troféu"]
+]},
+{ id:'casa', name:'Objetos da Casa', emoji:'🏠', pairs:[
+  ["Geladeira","Micro-ondas"],["Sofá","Cama"],["Televisão","Projetor"],["Ventilador","Ar-condicionado"],
+  ["Panela de pressão","Liquidificador"],["Garfo","Faca"],["Copo","Garrafa"],["Vassoura","Aspirador de pó"],
+  ["Toalha","Lençol"],["Travesseiro","Cobertor"],["Escova de dentes","Pente"],["Espelho","Janela"],
+  ["Chave","Controle remoto"],["Lâmpada","Vela"],["Relógio de parede","Calendário"],["Guarda-chuva","Leque"],
+  ["Tesoura","Grampeador"],["Caneta","Lápis"],["Mesa","Cadeira"],["Banheira","Chuveiro"],
+  ["Máquina de lavar","Ferro de passar"],["Cortina","Tapete"],["Abajur","Lanterna"],["Sabonete","Shampoo"],
+  ["Papel higiênico","Guardanapo"],["Fogão","Churrasqueira"],["Despertador","Campainha"]
+]},
+{ id:'roupas', name:'Roupas e Acessórios', emoji:'👕', pairs:[
+  ["Sapato social","Chinelo"],["Camiseta","Camisa social"],["Calça jeans","Bermuda"],["Vestido","Saia"],
+  ["Boné","Touca"],["Óculos de sol","Protetor solar"],["Biquíni","Sunga"],["Pijama","Roupão"],
+  ["Gravata","Cachecol"],["Bota","Sandália"],["Meia","Luva"],["Brinco","Colar"],
+  ["Anel","Pulseira"],["Cinto","Suspensório"],["Jaqueta de couro","Capa de chuva"],["Uniforme escolar","Terno"],
+  ["Fantasia de carnaval","Roupa de festa junina"],["Perfume","Desodorante"],["Batom","Rímel"],["Bolsa","Carteira"],
+  ["Mochila","Mala de viagem"],["Relógio","Óculos de grau"]
+]},
+{ id:'tech', name:'Tecnologia e Apps', emoji:'📱', pairs:[
+  ["WhatsApp","Instagram"],["TikTok","YouTube"],["Netflix","Spotify"],["Celular","Notebook"],
+  ["PlayStation","Nintendo"],["Uber","iFood"],["Google","ChatGPT"],["Fone de ouvido","Caixa de som"],
+  ["Mouse","Teclado"],["Wi-Fi","Bluetooth"],["Carregador","Pen drive"],["Selfie","Print"],
+  ["Emoji","Figurinha"],["Pix","Cartão de crédito"],["Minecraft","Free Fire"],["Fortnite","FIFA"],
+  ["Drone","Câmera"],["Mercado Livre","Shopee"],["Stories","Live"],["Robô","Inteligência artificial"],
+  ["Senha","Impressão digital"],["Mario","Sonic"]
+]},
+{ id:'telas', name:'Filmes e Desenhos', emoji:'🎬', pairs:[
+  ["Harry Potter","Senhor dos Anéis"],["Star Wars","Avatar"],["Homem-Aranha","Batman"],["Superman","Mulher-Maravilha"],
+  ["Frozen","Moana"],["Toy Story","Carros"],["Shrek","Madagascar"],["Bob Esponja","Pica-Pau"],
+  ["Chaves","Turma da Mônica"],["Pokémon","Dragon Ball"],["Naruto","One Piece"],["Simpsons","Scooby-Doo"],
+  ["Titanic","Rei Leão"],["Stranger Things","Round 6"],["La Casa de Papel","Breaking Bad"],["BBB","A Fazenda"],
+  ["Minions","Smurfs"],["Vingadores","Liga da Justiça"],["Tom e Jerry","Pernalonga"],["Branca de Neve","Cinderela"],
+  ["Novela","Desenho animado"]
+]},
+{ id:'musica', name:'Música', emoji:'🎵', pairs:[
+  ["Funk","Sertanejo"],["Rock","Rap"],["Forró","Axé"],["Reggae","Música eletrônica"],
+  ["K-pop","Pagode"],["Violão","Guitarra"],["Piano","Violino"],["Bateria","Pandeiro"],
+  ["Flauta","Saxofone"],["Sanfona","Berimbau"],["Karaokê","Festival de música"],["DJ","Maestro"],
+  ["Microfone","Megafone"],["Banda","Orquestra"],["Hino Nacional","Parabéns pra você"],["Gospel","MPB"],
+  ["Rádio","Disco de vinil"]
+]},
+{ id:'transportes', name:'Transportes', emoji:'🚗', pairs:[
+  ["Avião","Helicóptero"],["Navio","Submarino"],["Carro","Moto"],["Ônibus","Metrô"],
+  ["Bicicleta","Patinete"],["Trem","Caminhão"],["Ambulância","Viatura de polícia"],["Foguete","Balão"],
+  ["Jet ski","Lancha"],["Trator","Escavadeira"],["Canoa","Prancha de surfe"],["Teleférico","Montanha-russa"],
+  ["Carroça","Carrinho de supermercado"],["Caminhão de bombeiro","Caminhão de lixo"],["Táxi","Mototáxi"],["Disco voador","Paraquedas"]
+]},
+{ id:'natureza', name:'Natureza e Clima', emoji:'🌿', pairs:[
+  ["Sol","Lua"],["Chuva","Neve"],["Mar","Rio"],["Montanha","Vulcão"],
+  ["Floresta","Deserto"],["Cachoeira","Lago"],["Trovão","Arco-íris"],["Estrela","Planeta"],
+  ["Verão","Inverno"],["Tornado","Terremoto"],["Caverna","Ilha"],["Rosa","Girassol"],
+  ["Cacto","Coqueiro"],["Eclipse","Cometa"],["Areia","Lama"],["Fogo","Gelo"],
+  ["Vento","Raio"],["Dia","Noite"],["Folha","Flor"]
+]},
+{ id:'festas', name:'Festas e Brincadeiras', emoji:'🎉', pairs:[
+  ["Natal","Páscoa"],["Carnaval","Festa Junina"],["Aniversário","Casamento"],["Ano Novo","Halloween"],
+  ["Esconde-esconde","Pega-pega"],["Amarelinha","Pular corda"],["Pipa","Pião"],["Bola de gude","Ioiô"],
+  ["Uno","Dominó"],["Xadrez","Banco Imobiliário"],["Truco","Pôquer"],["Bingo","Rifa"],
+  ["Dança das cadeiras","Batata quente"],["Fogueira","Fogos de artifício"],["Papai Noel","Coelhinho da Páscoa"],["Chá de bebê","Formatura"],
+  ["Quadrilha","Bloco de carnaval"],["Confete","Balão de festa"],["Amigo secreto","Caça ao tesouro"],["Baralho","Dados"],
+  ["Mímica","Stop"],["Árvore de Natal","Presépio"]
+]}
 ];
