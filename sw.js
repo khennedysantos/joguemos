@@ -1,6 +1,6 @@
 // Cache simples para o site abrir mesmo sem internet
-var CACHE = 'joguemos-v4';
-var FILES = ['/', '/index.html', '/palavras.js', '/manifest.json', '/icon-192.png'];
+var CACHE = 'joguemos-v5';
+var FILES = ['/', '/index.html', '/style.css', '/palavras.js', '/manifest.json', '/icon-192.png'];
 self.addEventListener('install', function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); })); self.skipWaiting(); });
 self.addEventListener('activate', function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k!==CACHE; }).map(function(k){ return caches.delete(k); })); })); self.clients.claim(); });
 self.addEventListener('fetch', function(e){
