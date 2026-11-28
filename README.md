@@ -8,3 +8,5 @@ Jogos de festa para jogar com os amigos no celular — [joguemos.com.br](https:/
 - `netlify.toml` — configuração de publicação e cabeçalhos de segurança
 
 Cada envio para a branch `main` publica o site automaticamente pelo Netlify.
+
+Última publicação automática: 2026-11-28
