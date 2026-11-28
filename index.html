@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Joguemos — jogos de festa para jogar com os amigos</title>
+<meta name="description" content="Impostor, Acerte o Tempo e mais jogos de festa grátis. Abre no celular, passa de mão em mão e pronto. Sem instalar nada.">
+<meta property="og:title" content="Joguemos — jogos de festa no celular">
+<meta property="og:description" content="Impostor, Acerte o Tempo e mais. Grátis, sem instalar nada: um celular passa de mão em mão.">
+<meta property="og:url" content="https://joguemos.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://joguemos.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF4DF">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4072005430035358" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFF4DF; --ink:#1D1530; --ink2:#5E5475; --line:#1D1530;
+  --red:#FF5D4A; --red-soft:#FFE1DC; --yellow:#FFC530; --yellow-soft:#FFF0C2;
+  --teal:#22C3B0; --teal-soft:#D3F5F0; --purple:#8B6BFF; --purple-soft:#E9E2FF;
+  --pink:#FF86BE; --white:#FFFFFF;
+  --game:var(--purple); --game-soft:var(--purple-soft);
+  --r:22px; --bw:3px;
+  --display:'Bricolage Grotesque', 'Nunito', system-ui, sans-serif;
+  --body:'Nunito', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--body); color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(rgba(29,21,48,.10) 1.3px, transparent 1.3px);
+  background-size:20px 20px;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- layout ---------- */
+.wrap{max-width:480px;margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  max-width:480px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+  background:linear-gradient(var(--paper) 70%, rgba(255,244,223,0));
+}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;background:none;border:0;display:flex;align-items:center;gap:6px}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red);border:2.5px solid var(--ink)}
+.back{display:flex;align-items:center;gap:6px;background:var(--white);border:var(--bw) solid var(--ink);border-radius:999px;padding:7px 14px 7px 10px;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.back:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.back svg{width:16px;height:16px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.vol{position:relative}
+.vol-btn{width:42px;height:42px;border-radius:50%;background:var(--white);border:var(--bw) solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:18px;display:grid;place-items:center}
+.vol-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.vol-pop{position:absolute;right:0;top:52px;background:var(--white);border:var(--bw) solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:12px 14px;display:flex;align-items:center;gap:10px;width:220px}
+.vol-pop span{font-weight:800;font-size:13px;min-width:34px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:var(--paper);border:2px solid var(--ink);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+
+.screen{display:none}
+.screen.active{display:block;animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.screen[data-game=imp]{--game:var(--red);--game-soft:var(--red-soft)}
+.screen[data-game=at]{--game:var(--yellow);--game-soft:var(--yellow-soft)}
+
+/* ---------- type ---------- */
+h1,h2,h3,.display{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02}
+h1{font-size:clamp(40px,11vw,54px)}
+h2{font-size:30px}
+h3{font-size:20px}
+.lead{font-size:17px;font-weight:700;color:var(--ink2);line-height:1.45}
+.kicker{display:inline-block;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--game);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.muted{color:var(--ink2);font-weight:700}
+.center{text-align:center}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+
+/* ---------- blocks ---------- */
+.card{background:var(--white);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:0 6px 0 var(--ink);padding:18px}
+.card + .card{margin-top:18px}
+.label{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.label .count{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;color:var(--ink);letter-spacing:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sep{height:0;border-top:2px dashed rgba(29,21,48,.18);margin:16px 0}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;
+  padding:16px 18px;border:var(--bw) solid var(--ink);border-radius:18px;
+  background:var(--game);box-shadow:0 6px 0 var(--ink);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 6px 0 var(--ink)}
+.btn.white{background:var(--white)}
+.btn.small{font-size:16px;padding:11px 14px;border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.btn.small:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn + .btn{margin-top:14px}
+.link{background:none;border:0;font-weight:800;text-decoration:underline;text-underline-offset:3px;color:var(--ink2);padding:8px}
+
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:40px;height:40px;border-radius:12px;border:var(--bw) solid var(--ink);background:var(--white);font-size:22px;font-weight:900;box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
+.stepper button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.stepper output{font-family:var(--display);font-weight:800;font-size:28px;min-width:34px;text-align:center}
+.opt-title{font-weight:900;font-size:16px}
+.opt-desc{font-weight:700;font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.35}
+
+.seg{display:grid;gap:8px}
+.seg.cols3{grid-template-columns:repeat(3,1fr)}
+.seg.cols5{grid-template-columns:repeat(5,1fr)}
+.seg button{border:2.5px solid var(--ink);background:var(--white);border-radius:14px;padding:10px 6px;font-weight:900;font-size:14px;line-height:1.2}
+.seg button.on{background:var(--game);box-shadow:inset 0 -4px 0 rgba(29,21,48,.18)}
+.seg.list button{text-align:left;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.seg.list button .e{font-size:24px}
+.seg.list button small{display:block;font-weight:700;color:var(--ink2);font-size:12.5px;margin-top:2px}
+
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{border:2.5px solid var(--ink);background:var(--white);border-radius:14px;padding:10px 4px;font-weight:800;font-size:12.5px;line-height:1.15;text-align:center}
+.chip .e{display:block;font-size:22px;margin-bottom:3px}
+.chip.on{background:var(--game)}
+
+/* roster */
+.add{display:flex;gap:8px}
+.add input{flex:1;min-width:0;border:var(--bw) solid var(--ink);border-radius:14px;padding:12px 14px;font-weight:800;font-size:16px;background:var(--paper);outline:none}
+.add input:focus{background:var(--white)}
+.add button{border:var(--bw) solid var(--ink);border-radius:14px;background:var(--game);font-weight:900;padding:0 16px;box-shadow:0 3px 0 var(--ink)}
+.add button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.name{display:flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:999px;padding:5px 6px 5px 12px;font-weight:800;font-size:15px;background:var(--white)}
+.name:nth-child(5n+1){background:var(--yellow-soft)}.name:nth-child(5n+2){background:var(--teal-soft)}.name:nth-child(5n+3){background:var(--red-soft)}.name:nth-child(5n+4){background:var(--purple-soft)}
+.name button{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:var(--white);font-weight:900;line-height:1;font-size:14px}
+.roster-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.warn{font-weight:800;font-size:13px;color:#C2321F}
+.empty{font-weight:700;color:var(--ink2);font-size:14px;margin-top:12px}
+
+/* ---------- home ---------- */
+.hero{padding:22px 0 8px}
+.hero h1 span{background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:14px;padding:0 8px;display:inline-block;transform:rotate(-2deg);box-shadow:0 4px 0 var(--ink)}
+.hero .lead{margin-top:16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{font-weight:800;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:4px 10px;background:var(--white)}
+.games{display:grid;gap:18px;margin-top:28px}
+.game{position:relative;text-align:left;width:100%;border:var(--bw) solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:20px;overflow:hidden;transition:transform .08s,box-shadow .08s}
+.game:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.game.imp{background:var(--red)}
+.game.at{background:var(--yellow)}
+.game .art{position:absolute;right:-6px;top:-4px;font-size:92px;transform:rotate(12deg);filter:drop-shadow(3px 4px 0 rgba(29,21,48,.35))}
+.game h3{font-size:30px;max-width:70%}
+.game p{font-weight:800;font-size:15px;margin-top:8px;max-width:72%;line-height:1.35}
+.game .meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;padding-right:58px}
+.game .meta span{background:var(--white);border:2px solid var(--ink);border-radius:999px;font-weight:900;font-size:12.5px;padding:3px 10px}
+.game .go{position:absolute;right:16px;bottom:16px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-size:22px;font-weight:900}
+.soon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.soon div{border:2.5px dashed var(--ink);border-radius:18px;padding:14px 6px;text-align:center;font-weight:900;font-size:14px;background:rgba(255,255,255,.55)}
+.soon div .e{display:block;font-size:26px;margin-bottom:4px}
+.soon div small{display:block;font-weight:800;font-size:11px;color:var(--ink2);margin-top:2px}
+.how{display:grid;gap:12px}
+.how div{display:flex;gap:14px;align-items:center;font-weight:800}
+.how b{flex:none;width:38px;height:38px;border-radius:12px;background:var(--teal);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:18px}
+.foot{text-align:center;margin-top:40px;font-weight:800;font-size:13px;color:var(--ink2)}
+
+/* ---------- pass / reveal ---------- */
+.pass{min-height:62vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.pass .who{font-family:var(--display);font-weight:800;font-size:clamp(48px,15vw,76px);line-height:1;margin:10px 0 6px;word-break:break-word}
+.pass .hand{font-size:64px;animation:wave 1.6s ease-in-out infinite;display:inline-block}
+@keyframes wave{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+.progress{display:flex;gap:5px;margin:6px 0 18px}
+.progress i{flex:1;height:8px;border-radius:99px;border:2px solid var(--ink);background:var(--white)}
+.progress i.done{background:var(--game)}
+.progress i.now{background:var(--ink)}
+.secret{background:var(--white);border:var(--bw) solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:26px 18px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center}
+.secret .small{font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.secret .word{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,52px);line-height:1.05;margin:12px 0 16px;word-break:break-word;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.tag{display:inline-block;align-self:center;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px}
+.tag.inn{background:var(--teal)}
+.tag.imp{background:var(--red)}
+.hint{margin-top:16px;background:var(--yellow-soft);border:2.5px dashed var(--ink);border-radius:16px;padding:12px;font-weight:800;font-size:15px}
+
+/* ---------- discussion / vote ---------- */
+.starter{background:var(--teal);border:var(--bw) solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:18px;text-align:center}
+.starter .display{font-size:34px;margin-top:4px;word-break:break-word}
+.timer{font-family:var(--display);font-weight:800;font-size:72px;text-align:center;line-height:1;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.timer.low{color:#C2321F;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.rules{display:grid;gap:10px;font-weight:800;font-size:15px}
+.rules div{display:flex;gap:10px;align-items:flex-start}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vote button{border:var(--bw) solid var(--ink);background:var(--white);border-radius:16px;padding:14px 8px;font-weight:900;font-size:16px;box-shadow:0 4px 0 var(--ink);word-break:break-word}
+.vote button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.vote button.none{grid-column:1/-1;background:var(--paper);font-size:14px}
+
+.verdict{text-align:center;padding:20px 0 6px}
+.verdict .big{font-size:84px;line-height:1;display:inline-block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.verdict h2{margin-top:12px;font-size:34px}
+.verdict p{margin-top:10px}
+
+.words{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.words div{border:var(--bw) solid var(--ink);border-radius:18px;padding:14px 10px;text-align:center;box-shadow:0 4px 0 var(--ink)}
+.words div:first-child{background:var(--teal)}
+.words div:last-child{background:var(--red)}
+.words small{display:block;font-weight:900;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.words b{display:block;font-family:var(--display);font-weight:800;font-size:21px;margin-top:6px;word-break:break-word}
+.list{display:grid;gap:0}
+.list .li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:2px dashed rgba(29,21,48,.15);font-weight:800}
+.list .li:last-child{border-bottom:0}
+.list .li .pts{font-family:var(--display);font-weight:800;font-size:18px}
+.list .li .plus{font-weight:900;font-size:13px;background:var(--teal);border:2px solid var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px}
+.list .li.lead1 .nm::before{content:'👑 '}
+
+/* ---------- acerte o tempo ---------- */
+.target{background:var(--white);border:var(--bw) solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);text-align:center;padding:16px}
+.target .num{font-family:var(--display);font-weight:800;font-size:clamp(64px,20vw,96px);line-height:1;font-variant-numeric:tabular-nums}
+.target .num small{font-size:.4em;margin-left:4px}
+.buzz-wrap{display:grid;place-items:center;margin:30px 0 10px}
+.buzz{width:min(66vw,250px);aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);background:var(--yellow);box-shadow:0 12px 0 var(--ink), inset 0 -14px 0 rgba(29,21,48,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .06s,box-shadow .06s;touch-action:manipulation}
+.buzz:active{transform:translateY(9px);box-shadow:0 3px 0 var(--ink), inset 0 -10px 0 rgba(29,21,48,.14)}
+.buzz b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1}
+.buzz span{font-weight:900;font-size:14px}
+.buzz.run{background:var(--red);animation:throb .7s ease-in-out infinite}
+@keyframes throb{50%{box-shadow:0 12px 0 var(--ink),0 0 0 14px rgba(255,93,74,.25), inset 0 -14px 0 rgba(29,21,48,.14)}}
+.peek{font-family:var(--display);font-weight:800;font-size:26px;text-align:center;min-height:34px;font-variant-numeric:tabular-nums}
+.score-card{border:var(--bw) solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:22px 18px;text-align:center}
+.score-card.g{background:var(--teal)}.score-card.o{background:var(--yellow)}.score-card.m{background:var(--red)}
+.score-card .e{font-size:64px;line-height:1}
+.score-card h2{margin-top:8px}
+.score-card .quip{font-weight:800;font-size:16px;margin-top:6px}
+.score-card .nums{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score-card .nums div{background:var(--white);border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:900;font-size:13px}
+.score-card .nums b{display:block;font-family:var(--display);font-size:22px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin-top:16px}
+.podium div{border:var(--bw) solid var(--ink);border-radius:18px 18px 8px 8px;text-align:center;padding:10px 4px;font-weight:900;box-shadow:0 5px 0 var(--ink);word-break:break-word}
+.podium .p1{background:var(--yellow);min-height:150px}
+.podium .p2{background:var(--white);min-height:118px}
+.podium .p3{background:var(--red-soft);min-height:96px}
+.podium .m{font-size:30px;display:block}
+.podium .n{font-size:15px;display:block;margin-top:4px}
+.podium .s{font-family:var(--display);font-size:20px;display:block;margin-top:2px}
+
+/* ---------- sheet ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(29,21,48,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:var(--paper);border:var(--bw) solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:22px 18px 18px;animation:up .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-size:28px}
+.steps{display:grid;gap:10px;margin:16px 0 20px}
+.steps div{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:2.5px solid var(--ink);border-radius:16px;padding:12px;font-weight:700;font-size:14.5px;line-height:1.4}
+.steps b.n{flex:none;width:30px;height:30px;border-radius:10px;background:var(--game);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--display)}
+
+/* confetti */
+.cf{position:fixed;top:-14px;z-index:90;pointer-events:none;border:2px solid var(--ink);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+
+#ad-footer{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--paper);border-top:var(--bw) solid var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="brand" onclick="go('home')" aria-label="Início"><span class="dot"></span>joguemos</button>
+  <button class="back hidden" id="back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span id="back-txt">Voltar</span></button>
+  <div class="vol">
+    <button class="vol-btn" id="vol-btn" onclick="toggleVolPop()" aria-label="Volume">🔊</button>
+    <div class="vol-pop hidden" id="vol-pop">
+      <button class="link" style="padding:0;font-size:18px;text-decoration:none" onclick="toggleMute()" id="vol-mute" aria-label="Mutar">🔊</button>
+      <input type="range" min="0" max="100" value="70" id="vol-range" oninput="setVolume(this.value)" aria-label="Volume">
+      <span id="vol-val">70%</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- =============== HOME =============== -->
+<section class="screen active" id="home">
+  <div class="hero">
+    <h1>Junta a galera.<br><span>Bora jogar.</span></h1>
+    <p class="lead">Jogos de festa de graça, direto no navegador. Um celular passa de mão em mão e a diversão começa.</p>
+    <div class="badges"><span>📱 Sem instalar</span><span>🆓 Grátis</span><span>👥 2 a 20 pessoas</span></div>
+  </div>
+
+  <div class="games">
+    <button class="game imp" onclick="openGame('imp')">
+      <span class="art">🕵️</span>
+      <h3 class="display">Impostor</h3>
+      <p>Todo mundo tem a mesma palavra. Menos um. Descubram quem está blefando.</p>
+      <div class="meta"><span>3–20 pessoas</span><span>10 min</span><span>726 palavras</span></div>
+      <span class="go">→</span>
+    </button>
+    <button class="game at" onclick="openGame('at')">
+      <span class="art">⏱️</span>
+      <h3 class="display">Acerte o Tempo</h3>
+      <p>Conte os segundos de cabeça e aperte o botão na hora exata.</p>
+      <div class="meta"><span>2–20 pessoas</span><span>5 min</span><span>3 dificuldades</span></div>
+      <span class="go">→</span>
+    </button>
+  </div>
+
+  <div class="card mt32">
+    <div class="label">Em breve</div>
+    <div class="soon">
+      <div><span class="e">✍️</span>Stop<small>adedanha</small></div>
+      <div><span class="e">🎭</span>Mímica<small>em times</small></div>
+      <div><span class="e">🪢</span>Forca<small>2 jogadores</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Como funciona</div>
+    <div class="how">
+      <div><b>1</b>Escolha o jogo e coloque o nome da galera</div>
+      <div><b>2</b>Passe o celular: cada um vê só a sua vez</div>
+      <div><b>3</b>Riam, discutam e vejam quem ganhou</div>
+    </div>
+  </div>
+
+  <div class="mt24"><button class="btn white small" id="install-btn" onclick="installApp()">📲 Instalar no celular</button></div>
+  <p class="foot">joguemos.com.br · feito no Brasil</p>
+</section>
+
+<!-- =============== IMPOSTOR: SETUP =============== -->
+<section class="screen" id="imp-setup" data-game="imp">
+  <span class="kicker">Impostor</span>
+  <h2>Quem está mentindo?</h2>
+  <p class="lead mt8">Todos recebem a mesma palavra. O impostor recebe outra, parecida, e precisa se misturar.</p>
+  <button class="link" onclick="showTutorial('imp')">Como jogar?</button>
+
+  <div class="card mt16">
+    <div class="label">Quem vai jogar <span class="count" id="imp-count">0</span></div>
+    <div data-roster="imp"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><div class="opt-title">Impostores</div><div class="opt-desc" id="imp-max-desc">Até 1 com essa quantidade de gente</div></div>
+      <div class="stepper"><button onclick="impSetCount(-1)" aria-label="Menos">−</button><output id="imp-n">1</output><button onclick="impSetCount(1)" aria-label="Mais">+</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Temas <button class="link" style="padding:0;font-size:12px" onclick="impAllThemes()">marcar todos</button></div>
+    <div class="chips" id="imp-themes"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">O impostor…</div>
+    <div class="seg list" id="imp-mode"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Tempo de discussão</div>
+    <div class="seg cols5" id="imp-timer"></div>
+  </div>
+
+  <div class="mt24"><button class="btn" id="imp-start" onclick="impStart()">Começar 🎭</button></div>
+  <p class="warn center mt12" id="imp-warn"></p>
+</section>
+
+<!-- =============== IMPOSTOR: PASS =============== -->
+<section class="screen" id="imp-pass" data-game="imp">
+  <div class="progress" id="imp-prog"></div>
+  <div class="pass">
+    <div><span class="hand">🫴</span></div>
+    <p class="muted">Passe o celular para</p>
+    <div class="who" id="imp-pass-name">Ana</div>
+    <p class="muted">Os outros, nada de espiar 👀</p>
+    <div class="mt32"><button class="btn" onclick="impReveal()">Sou eu, mostrar</button></div>
+  </div>
+</section>
+
+<!-- =============== IMPOSTOR: REVEAL =============== -->
+<section class="screen" id="imp-reveal" data-game="imp">
+  <div class="progress" id="imp-prog2"></div>
+  <div class="secret">
+    <div class="small" id="imp-rev-label">Sua palavra</div>
+    <div class="word" id="imp-rev-word"></div>
+    <span class="tag" id="imp-rev-tag"></span>
+    <div class="hint hidden" id="imp-rev-hint"></div>
+  </div>
+  <p class="muted center mt16" id="imp-rev-tip">Decorou? Esconda antes de passar.</p>
+  <div class="mt16"><button class="btn" id="imp-rev-next" onclick="impHide()">Esconder e passar</button></div>
+</section>
+
+<!-- =============== IMPOSTOR: DISCUSS =============== -->
+<section class="screen" id="imp-discuss" data-game="imp">
+  <span class="kicker">Hora do papo</span>
+  <h2>Todo mundo viu a sua.</h2>
+  <div class="starter mt16"><div class="muted" style="color:var(--ink)">Quem começa dando a dica</div><div class="display" id="imp-starter">Ana</div></div>
+  <div class="card mt24" id="imp-timer-card">
+    <div class="timer" id="imp-clock">2:00</div>
+    <div class="row"><button class="btn small white" id="imp-clock-btn" onclick="impClockToggle()">▶ Iniciar</button><button class="btn small white" style="margin-top:0" onclick="impClockReset()">↺ Zerar</button></div>
+  </div>
+  <div class="card">
+    <div class="rules">
+      <div>💬<span>Cada um fala uma palavra ou frase sobre a sua palavra. Sem falar ela!</span></div>
+      <div>🔁<span>Deem duas voltas na roda se precisar.</span></div>
+      <div>🗳️<span>Depois votem juntos em quem parece o impostor.</span></div>
+    </div>
+  </div>
+  <div class="mt24"><button class="btn" onclick="impToVote()">Ir para a votação</button></div>
+</section>
+
+<!-- =============== IMPOSTOR: VOTE =============== -->
+<section class="screen" id="imp-vote" data-game="imp">
+  <span class="kicker">Votação</span>
+  <h2>Quem a galera acusou?</h2>
+  <p class="lead mt8">Decidam em voz alta e toquem no nome mais votado.</p>
+  <div class="vote mt24" id="imp-vote-list"></div>
+</section>
+
+<!-- =============== IMPOSTOR: VERDICT =============== -->
+<section class="screen" id="imp-verdict" data-game="imp">
+  <div class="verdict">
+    <span class="big" id="imp-ver-emoji">🎯</span>
+    <h2 id="imp-ver-title">Pegaram!</h2>
+    <p class="lead" id="imp-ver-text"></p>
+  </div>
+  <div class="card mt24 hidden" id="imp-guess">
+    <div class="opt-title">Última chance do impostor</div>
+    <p class="opt-desc mt8" id="imp-guess-text">Se ele adivinhar a palavra dos inocentes, rouba a vitória.</p>
+    <div class="row mt16"><button class="btn small" style="background:var(--teal)" onclick="impGuess(true)">Acertou 😱</button><button class="btn small white" style="margin-top:0" onclick="impGuess(false)">Errou</button></div>
+  </div>
+  <div class="mt24" id="imp-ver-go"><button class="btn" onclick="impResults()">Ver as palavras</button></div>
+</section>
+
+<!-- =============== IMPOSTOR: RESULTS =============== -->
+<section class="screen" id="imp-results" data-game="imp">
+  <span class="kicker" id="imp-res-theme">Tema</span>
+  <h2 id="imp-res-title">Revelação</h2>
+  <div class="words mt16"><div><small>Inocentes</small><b id="imp-res-inn"></b></div><div><small>Impostor</small><b id="imp-res-imp"></b></div></div>
+  <div class="card mt24"><div class="label">Quem era quem</div><div class="list" id="imp-res-roles"></div></div>
+  <div class="card"><div class="label">Placar <button class="link" style="padding:0;font-size:12px" onclick="impResetScore()">zerar</button></div><div class="list" id="imp-res-score"></div></div>
+  <div class="mt24"><button class="btn" onclick="impStart()">Próxima rodada 🎭</button><button class="btn white" onclick="go('imp-setup')">Mudar jogadores ou opções</button></div>
+</section>
+
+<!-- =============== TEMPO: SETUP =============== -->
+<section class="screen" id="at-setup" data-game="at">
+  <span class="kicker">Acerte o Tempo</span>
+  <h2>Tem relógio na cabeça?</h2>
+  <p class="lead mt8">Veja o tempo alvo, aperte o botão e aperte de novo quando achar que deu. Sem ver o cronômetro.</p>
+  <button class="link" onclick="showTutorial('at')">Como jogar?</button>
+
+  <div class="card mt16">
+    <div class="label">Quem vai jogar <span class="count" id="at-count">0</span></div>
+    <div data-roster="at"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Dificuldade</div>
+    <div class="seg list" id="at-diff"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div><div class="opt-title">Rodadas</div><div class="opt-desc">Cada um joga uma vez por rodada</div></div>
+      <div class="stepper"><button onclick="atSetRounds(-1)" aria-label="Menos">−</button><output id="at-rounds">3</output><button onclick="atSetRounds(1)" aria-label="Mais">+</button></div>
+    </div>
+    <div class="sep"></div>
+    <div class="row" onclick="atToggle('same')" style="cursor:pointer">
+      <div><div class="opt-title">Mesmo alvo para todos</div><div class="opt-desc">Mais justo: todo mundo tenta o mesmo tempo na rodada</div></div>
+      <div class="seg" style="flex:none"><button id="at-same" style="min-width:58px">Não</button></div>
+    </div>
+    <div class="sep"></div>
+    <div class="row" onclick="atToggle('peek')" style="cursor:pointer">
+      <div><div class="opt-title">Espiadinha</div><div class="opt-desc">O cronômetro aparece no primeiro segundo e some</div></div>
+      <div class="seg" style="flex:none"><button id="at-peek" style="min-width:58px">Não</button></div>
+    </div>
+  </div>
+
+  <div class="mt24"><button class="btn" id="at-start" onclick="atStart()">Começar ⏱️</button></div>
+  <p class="warn center mt12" id="at-warn"></p>
+</section>
+
+<!-- =============== TEMPO: TURN =============== -->
+<section class="screen" id="at-turn" data-game="at">
+  <div class="row"><span class="kicker" id="at-round-lbl">Rodada 1 de 3</span><span class="muted" id="at-turn-of">1/4</span></div>
+  <p class="muted">Vez de</p>
+  <h1 id="at-name" style="word-break:break-word">Ana</h1>
+  <div class="target mt16"><div class="opt-desc" style="font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:12px">Seu alvo</div><div class="num" id="at-target">5,00<small>s</small></div></div>
+  <div class="buzz-wrap"><button class="buzz" id="at-buzz" onpointerdown="atBuzz(event)"><b id="at-buzz-b">VAI!</b><span id="at-buzz-s">toque para começar</span></button></div>
+  <div class="peek" id="at-peek-v"></div>
+</section>
+
+<!-- =============== TEMPO: RESULT =============== -->
+<section class="screen" id="at-res" data-game="at">
+  <p class="muted center mt8" id="at-res-name">Ana</p>
+  <div class="score-card mt8" id="at-res-card">
+    <div class="e" id="at-res-e">🎯</div>
+    <h2 id="at-res-title">Na mosca!</h2>
+    <p class="quip" id="at-res-quip"></p>
+    <div class="nums">
+      <div>Alvo<b id="at-res-target"></b></div>
+      <div>Você<b id="at-res-got"></b></div>
+      <div>Pontos<b id="at-res-pts"></b></div>
+    </div>
+  </div>
+  <div class="mt24"><button class="btn" id="at-res-next" onclick="atNext()">Próximo</button></div>
+</section>
+
+<!-- =============== TEMPO: ROUND STANDINGS =============== -->
+<section class="screen" id="at-round" data-game="at">
+  <span class="kicker" id="at-rd-k">Fim da rodada 1</span>
+  <h2 id="at-rd-title">Parcial</h2>
+  <p class="lead mt8" id="at-rd-best"></p>
+  <div class="card mt16"><div class="list" id="at-rd-list"></div></div>
+  <div class="mt24"><button class="btn" onclick="atNextRound()">Próxima rodada</button></div>
+</section>
+
+<!-- =============== TEMPO: FINAL =============== -->
+<section class="screen" id="at-final" data-game="at">
+  <div class="center"><span class="kicker">Fim de jogo</span><h2 id="at-fin-title">Ana manda no tempo!</h2></div>
+  <div class="podium" id="at-podium"></div>
+  <div class="card mt24"><div class="label">Placar completo</div><div class="list" id="at-fin-list"></div></div>
+  <div class="mt24"><button class="btn" onclick="atStart()">Jogar de novo ⏱️</button><button class="btn white" onclick="go('at-setup')">Mudar jogadores ou opções</button></div>
+</section>
+
+</main>
+
+<!-- tutorial -->
+<div class="sheet-bg hidden" id="tut" onclick="if(event.target===this)closeTutorial()">
+  <div class="sheet" id="tut-sheet"></div>
+</div>
+
+<div id="ad-footer"><ins class="adsbygoogle" style="display:block;width:100%;max-width:470px" data-ad-client="ca-pub-4072005430035358" data-ad-format="horizontal" data-full-width-responsive="true"></ins></div>
+
+<script src="/palavras.js"></script>
+<script>
+'use strict';
+/* ================================================================
+   UTIL
+   ================================================================ */
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function fmt(n,d){ return n.toFixed(d).replace('.',','); }
+function load(k,def){ try{ var v=localStorage.getItem('jg-'+k); return v==null?def:JSON.parse(v); }catch(e){ return def; } }
+function save(k,v){ try{ localStorage.setItem('jg-'+k, JSON.stringify(v)); }catch(e){} }
+function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function fill(tpl, obj){ return tpl.replace(/\{(\w+)\}/g, function(_,k){ return obj[k]; }); }
+
+/* ================================================================
+   SOM
+   ================================================================ */
+var vol = load('vol', 70), muted = false, actx = null;
+function ctx(){ var A=window.AudioContext||window.webkitAudioContext; if(!A) return null; if(!actx) actx=new A(); if(actx.state==='suspended') actx.resume(); return actx; }
+function tone(f,type,g,start,dur,fEnd){
+  if(muted||vol===0) return;
+  try{
+    var c=ctx(); if(!c) return;
+    var o=c.createOscillator(), gn=c.createGain(), t=c.currentTime+start;
+    o.type=type; o.frequency.setValueAtTime(f,t);
+    if(fEnd) o.frequency.exponentialRampToValueAtTime(fEnd,t+dur);
+    gn.gain.setValueAtTime(Math.max(.0001,g*vol/100),t);
+    gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(gn); gn.connect(c.destination); o.start(t); o.stop(t+dur+.02);
+  }catch(e){}
+}
+var sfx = {
+  tap:    function(){ tone(620,'sine',.15,0,.09,820); },
+  pop:    function(){ tone(420,'triangle',.18,0,.12,760); },
+  reveal: function(){ [330,440,660].forEach(function(f,i){ tone(f,'triangle',.16,i*.07,.18); }); },
+  start:  function(){ [523,659,784,1047].forEach(function(f,i){ tone(f,'square',.09,i*.09,.14); }); },
+  go:     function(){ tone(880,'square',.14,0,.09); },
+  stop:   function(){ tone(440,'square',.18,0,.16); },
+  great:  function(){ [523,659,784,1047,1319].forEach(function(f,i){ tone(f,'sine',.18,i*.07,.22); }); },
+  ok:     function(){ tone(523,'sine',.16,0,.18); tone(659,'sine',.16,.12,.22); },
+  miss:   function(){ tone(320,'sawtooth',.16,0,.35,90); },
+  tick:   function(){ tone(1200,'square',.06,0,.04); },
+  alarm:  function(){ [0,.18,.36].forEach(function(t){ tone(900,'square',.15,t,.12); }); },
+  drum:   function(){ for(var i=0;i<8;i++) tone(140+i*8,'triangle',.18,i*.07,.06); },
+  win:    function(){ [523,523,523,415,523,659,784].forEach(function(f,i){ tone(f,'square',.1,i*.12,.16); }); },
+  sad:    function(){ [392,370,349,330].forEach(function(f,i){ tone(f,'triangle',.16,i*.18,.22); }); }
+};
+function volIcon(){ return (muted||vol==0)?'🔇':vol<40?'🔈':vol<75?'🔉':'🔊'; }
+function paintVol(){ $('vol-btn').textContent=volIcon(); $('vol-mute').textContent=volIcon(); $('vol-range').value=muted?0:vol; $('vol-val').textContent=(muted?0:vol)+'%'; }
+function setVolume(v){ vol=parseInt(v,10); muted=false; save('vol',vol); paintVol(); }
+function toggleMute(){ muted=!muted; if(!muted&&vol==0){ vol=70; save('vol',vol);} paintVol(); if(!muted) sfx.tap(); }
+function toggleVolPop(){ $('vol-pop').classList.toggle('hidden'); }
+document.addEventListener('pointerdown', function(e){ if(!e.target.closest('.vol')) $('vol-pop').classList.add('hidden'); });
+paintVol();
+
+/* ================================================================
+   NAVEGAÇÃO
+   ================================================================ */
+var current = 'home';
+var LOCKED = ['imp-pass','imp-reveal','imp-discuss','imp-vote','imp-verdict','at-turn','at-res','at-round'];
+var BACK = { 'imp-setup':['home','Início'], 'at-setup':['home','Início'], 'imp-results':['imp-setup','Opções'], 'at-final':['at-setup','Opções'] };
+function go(id, fromPop){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  $(id).classList.add('active');
+  current = id;
+  var locked = LOCKED.indexOf(id) !== -1;
+  $('brand').classList.toggle('hidden', id!=='home');
+  $('back').classList.toggle('hidden', id==='home');
+  $('back-txt').textContent = locked ? 'Sair' : (BACK[id]?BACK[id][1]:'Voltar');
+  if(!fromPop) try{ history.pushState({s:id}, ''); }catch(e){}
+  window.scrollTo(0,0);
+}
+function goBack(fromPop){
+  if(LOCKED.indexOf(current) !== -1){
+    if(confirm('Sair da partida? O progresso desta rodada será perdido.')){
+      impClockStop(); atReset();
+      go(current.indexOf('imp')===0 ? 'imp-setup' : 'at-setup', true);
+      if(fromPop) try{ history.pushState({s:current},''); }catch(e){}
+    } else if(fromPop){ try{ history.pushState({s:current},''); }catch(e){} }
+    return;
+  }
+  var t = BACK[current] ? BACK[current][0] : 'home';
+  sfx.tap(); go(t, !!fromPop);
+}
+try{ history.replaceState({s:'home'},''); }catch(e){}
+window.addEventListener('popstate', function(){ if(current!=='home') goBack(true); });
+window.addEventListener('beforeunload', function(e){ if(LOCKED.indexOf(current)!==-1){ e.preventDefault(); e.returnValue=''; } });
+
+/* ================================================================
+   JOGADORES (compartilhado entre os jogos)
+   ================================================================ */
+var players = load('players', []).filter(function(n){ return typeof n==='string'; }).slice(0,20);
+var MIN = { imp:3, at:2 };
+function cleanName(s){ return String(s).replace(/[\u0000-\u001F<>]/g,'').replace(/\s+/g,' ').trim().slice(0,16); }
+function addPlayer(game){
+  var inp = document.querySelector('[data-roster="'+game+'"] input');
+  var name = cleanName(inp.value);
+  if(players.length>=20){ inp.value=''; return; }
+  if(!name){ var k=players.length+1; do{ name='Jogador '+k; k++; }while(players.indexOf(name)!==-1); }
+  if(players.some(function(p){ return p.toLowerCase()===name.toLowerCase(); })){ inp.select(); return; }
+  players.push(name); save('players',players); inp.value=''; sfx.pop(); renderRosters();
+  var again = document.querySelector('[data-roster="'+game+'"] input'); if(again) again.focus();
+}
+function removePlayer(i){ players.splice(i,1); save('players',players); sfx.tap(); renderRosters(); }
+function shufflePlayers(){ players=shuffle(players); save('players',players); sfx.pop(); renderRosters(); }
+function renderRosters(){
+  document.querySelectorAll('[data-roster]').forEach(function(box){
+    var game = box.getAttribute('data-roster');
+    box.textContent='';
+    var form = el('form','add');
+    var inp = el('input'); inp.placeholder='Nome (ou deixe vazio)'; inp.maxLength=16; inp.autocomplete='off'; inp.enterKeyHint='done';
+    var b = el('button',null,'+ Add'); b.type='submit';
+    form.appendChild(inp); form.appendChild(b);
+    form.onsubmit=function(e){ e.preventDefault(); addPlayer(game); };
+    box.appendChild(form);
+    if(players.length){
+      var wrap = el('div','names');
+      players.forEach(function(n,i){
+        var c = el('span','name'); c.appendChild(document.createTextNode(n));
+        var x = el('button',null,'×'); x.type='button'; x.setAttribute('aria-label','Remover '+n); x.onclick=function(){ removePlayer(i); };
+        c.appendChild(x); wrap.appendChild(c);
+      });
+      box.appendChild(wrap);
+      var foot = el('div','roster-foot');
+      foot.appendChild(el('span','muted', players.length>=20?'Máximo de 20':'A ordem é a ordem de jogo'));
+      var sh = el('button','link','🔀 Embaralhar'); sh.type='button'; sh.style.padding='0'; sh.onclick=shufflePlayers;
+      foot.appendChild(sh); box.appendChild(foot);
+    } else {
+      box.appendChild(el('p','empty','Ninguém ainda. Digite os nomes, ou toque em Add com o campo vazio para usar "Jogador 1, 2, 3".'));
+    }
+  });
+  $('imp-count').textContent = players.length; $('at-count').textContent = players.length;
+  impValidate(); atValidate();
+}
+
+/* ================================================================
+   TUTORIAL
+   ================================================================ */
+var TUT = {
+  imp: { title:'Como jogar Impostor', steps:[
+    'Coloque o nome de todo mundo e escolha os temas.',
+    'O celular passa de mão em mão. Cada um vê a sua palavra escondido dos outros.',
+    'Os inocentes têm a <b>mesma palavra</b>. O impostor tem uma <b>parecida</b> (ou nenhuma, dependendo do modo).',
+    'Em roda, cada um dá uma dica curta sobre a sua palavra, sem dizer ela.',
+    'Votem em quem parece o impostor. Se pegarem, os inocentes pontuam. Se errarem, o impostor leva.' ]},
+  at: { title:'Como jogar Acerte o Tempo', steps:[
+    'Coloque os nomes e escolha a dificuldade.',
+    'Na sua vez, veja o tempo alvo, por exemplo <b>7,4 segundos</b>.',
+    'Aperte o botão grande e conte de cabeça. O cronômetro fica invisível.',
+    'Aperte de novo quando achar que chegou no alvo. Quanto mais perto, mais pontos (até 100).',
+    'Ao fim das rodadas, quem somar mais pontos vence.' ]}
+};
+var tutGame = null;
+function showTutorial(g){
+  tutGame = g;
+  var s = $('tut-sheet'); s.textContent='';
+  s.style.setProperty('--game', g==='imp'?'var(--red)':'var(--yellow)');
+  s.appendChild(el('h2',null,TUT[g].title));
+  var st = el('div','steps');
+  TUT[g].steps.forEach(function(t,i){ var d=el('div'); d.appendChild(el('b','n',String(i+1))); var sp=el('span'); sp.innerHTML=t; d.appendChild(sp); st.appendChild(d); });
+  s.appendChild(st);
+  var b = el('button','btn','Entendi'); b.onclick=closeTutorial; s.appendChild(b);
+  $('tut').classList.remove('hidden');
+}
+function closeTutorial(){ $('tut').classList.add('hidden'); if(tutGame){ var seen=load('seen',{}); seen[tutGame]=true; save('seen',seen); } }
+function openGame(g){
+  sfx.tap(); go(g==='imp'?'imp-setup':'at-setup');
+  if(!load('seen',{})[g]) setTimeout(function(){ showTutorial(g); }, 250);
+}
+
+/* ================================================================
+   CONFETE
+   ================================================================ */
+function confetti(){
+  var cols=['#FF5D4A','#FFC530','#22C3B0','#8B6BFF','#FF86BE'];
+  for(var i=0;i<40;i++){
+    var p=el('div','cf'), s=Math.random()*8+7;
+    p.style.cssText='left:'+(Math.random()*100)+'vw;width:'+s+'px;height:'+(s*.7)+'px;background:'+pick(cols)+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(Math.random()*1.6+2)+'s;animation-delay:'+(Math.random()*.5)+'s';
+    document.body.appendChild(p);
+    (function(x){ setTimeout(function(){ x.remove(); }, 4500); })(p);
+  }
+}
+
+/* ================================================================
+   FRASES
+   ================================================================ */
+var LINES = {
+  caught:  ['Caiu a máscara!','Desmascarado em grande estilo.','Ninguém engana essa galera.','Achou que ia passar batido, né?','Detetives de primeira.'],
+  escaped: ['O impostor saiu andando de boa.','Que atuação! Merece um Oscar.','Vocês confiaram na pessoa errada.','Enganou todo mundo na cara dura.','A galera caiu direitinho.'],
+  wrongVote: ['{n} era inocente. Que injustiça!','Coitado(a) de {n}, estava falando a verdade.','{n} só tinha cara de culpado(a).'],
+  noVote:  ['Ninguém foi acusado. O impostor agradece.','Na dúvida, ninguém votou. Ponto pro impostor.'],
+  stole:   ['Roubou a vitória no último segundo!','Pegaram, mas ele sabia a palavra. Ponto dele!'],
+  perfect: ['Relógio suíço ambulante.','Isso foi sorte ou você é um cronômetro?','Precisão de foguete da NASA.','Tem um relógio atômico aí dentro?'],
+  great:   ['Na mosca!','Quase perfeito, respeita.','Tá com o tempo no sangue.','Contou certinho.'],
+  ok:      ['Passou raspando.','Chegou perto, mas não beijou.','Faltou um tiquinho.','Dá pra chamar de quase.'],
+  early:   ['Apressadinho, hein?','A ansiedade venceu.','Calma, o tempo não vai fugir.','Apertou antes de o alvo chegar.'],
+  late:    ['Dormiu no ponto.','O alvo já tinha ido embora.','Tava contando em câmera lenta?','Demorou, hein.'],
+  wild:    ['Isso não foi palpite, foi chute.','O relógio da sua cabeça está sem pilha.','Tá de brincadeira, né?']
+};
+
+/* ================================================================
+   IMPOSTOR
+   ================================================================ */
+var MODES = [
+  {id:'dis', e:'🤫', t:'Não sabe que é impostor', d:'Recebe uma palavra parecida e acha que é inocente'},
+  {id:'dica', e:'💡', t:'Sabe e recebe o tema', d:'Vê que é impostor e o tema da palavra para blefar'},
+  {id:'cego', e:'🙈', t:'Sabe, mas sem nenhuma dica', d:'Só sabe que é impostor. Modo difícil'}
+];
+var TIMERS = [0,60,120,180,300];
+var imp = load('imp', {n:1, themes:null, mode:'dis', timer:120});
+if(!Array.isArray(imp.themes) || !imp.themes.length) imp.themes = THEMES.map(function(t){ return t.id; });
+var impScore = load('imp-score', {});
+var R = null; // rodada atual
+
+function impSave(){ save('imp', imp); }
+function impMax(){ return Math.max(1, Math.min(players.length-2, Math.floor(players.length/2))); }
+function impValidate(){
+  var max = impMax();
+  if(imp.n>max) imp.n = max;
+  $('imp-n').textContent = imp.n;
+  $('imp-max-desc').textContent = players.length<3 ? 'Precisa de pelo menos 3 jogadores' : 'Até '+max+' com '+players.length+' jogadores';
+  var w = '';
+  if(players.length<3) w='Adicione pelo menos 3 jogadores.';
+  else if(!imp.themes.length) w='Escolha pelo menos um tema.';
+  $('imp-warn').textContent = w; $('imp-start').disabled = !!w;
+}
+function impSetCount(d){ imp.n = Math.min(impMax(), Math.max(1, imp.n+d)); sfx.tap(); impSave(); impValidate(); }
+function impRenderOptions(){
+  var th = $('imp-themes'); th.textContent='';
+  THEMES.forEach(function(t){
+    var b = el('button','chip'+(imp.themes.indexOf(t.id)!==-1?' on':'')); b.type='button';
+    b.appendChild(el('span','e',t.emoji)); b.appendChild(document.createTextNode(t.name));
+    b.onclick=function(){ var i=imp.themes.indexOf(t.id); if(i===-1) imp.themes.push(t.id); else imp.themes.splice(i,1); sfx.tap(); impSave(); impRenderOptions(); impValidate(); };
+    th.appendChild(b);
+  });
+  var m = $('imp-mode'); m.textContent='';
+  MODES.forEach(function(x){
+    var b = el('button', imp.mode===x.id?'on':''); b.type='button';
+    b.appendChild(el('span','e',x.e));
+    var s = el('span'); s.appendChild(document.createTextNode(x.t)); s.appendChild(el('small',null,x.d)); b.appendChild(s);
+    b.onclick=function(){ imp.mode=x.id; sfx.tap(); impSave(); impRenderOptions(); };
+    m.appendChild(b);
+  });
+  var tm = $('imp-timer'); tm.textContent='';
+  TIMERS.forEach(function(s){
+    var b = el('button', imp.timer===s?'on':'', s?(s/60)+' min':'Livre'); b.type='button';
+    b.onclick=function(){ imp.timer=s; sfx.tap(); impSave(); impRenderOptions(); };
+    tm.appendChild(b);
+  });
+}
+function impAllThemes(){ imp.themes = imp.themes.length===THEMES.length ? [] : THEMES.map(function(t){ return t.id; }); sfx.tap(); impSave(); impRenderOptions(); impValidate(); }
+
+var recent = load('imp-recent', []);
+function impDraw(){
+  var pool=[];
+  THEMES.forEach(function(t){ if(imp.themes.indexOf(t.id)!==-1) t.pairs.forEach(function(p){ pool.push({p:p,t:t}); }); });
+  var fresh = pool.filter(function(x){ return recent.indexOf(x.p[0]+'|'+x.p[1])===-1; });
+  var d = pick(fresh.length?fresh:pool);
+  recent.push(d.p[0]+'|'+d.p[1]); if(recent.length>150) recent=recent.slice(-150); save('imp-recent',recent);
+  return d;
+}
+function impStart(){
+  if(players.length<3) return;
+  var d = impDraw(), pair = Math.random()<.5 ? d.p : [d.p[1],d.p[0]];
+  var idx = shuffle(players.map(function(_,i){ return i; })).slice(0, imp.n);
+  R = { theme:d.t, inn:pair[0], imp:pair[1], i:0, voted:null, guessed:false, mode:imp.mode,
+        roles: players.map(function(n,i){ return {name:n, imp: idx.indexOf(i)!==-1}; }) };
+  R.starter = pick(R.roles.filter(function(r){ return !r.imp; }).concat(R.roles)).name; // inocente tem mais chance de começar
+  sfx.start(); impShowPass();
+}
+function impProgress(id){
+  var p=$(id); p.textContent='';
+  R.roles.forEach(function(_,i){ p.appendChild(el('i', i<R.i?'done':i===R.i?'now':'')); });
+}
+function impShowPass(){ impProgress('imp-prog'); $('imp-pass-name').textContent=R.roles[R.i].name; go('imp-pass'); }
+function impReveal(){
+  var r = R.roles[R.i];
+  impProgress('imp-prog2');
+  var hint = $('imp-rev-hint'); hint.classList.add('hidden');
+  if(r.imp && R.mode!=='dis'){
+    $('imp-rev-label').textContent='Psiu…';
+    $('imp-rev-word').textContent='Você é o impostor';
+    $('imp-rev-tag').className='tag imp'; $('imp-rev-tag').textContent='🕵️ Impostor';
+    if(R.mode==='dica'){ hint.textContent='💡 Tema: '+R.theme.emoji+' '+R.theme.name+'. Ouça as dicas e blefe!'; hint.classList.remove('hidden'); }
+    else { hint.textContent='🙈 Sem dica. Preste atenção nos outros e improvise.'; hint.classList.remove('hidden'); }
+  } else {
+    $('imp-rev-label').textContent='Sua palavra';
+    $('imp-rev-word').textContent = r.imp ? R.imp : R.inn;
+    $('imp-rev-tag').className='tag inn'; $('imp-rev-tag').textContent = R.theme.emoji+' '+R.theme.name;
+  }
+  $('imp-rev-next').textContent = R.i < R.roles.length-1 ? 'Esconder e passar' : 'Esconder e começar';
+  sfx.reveal(); buzz(40); go('imp-reveal');
+}
+function impHide(){
+  sfx.tap(); R.i++;
+  if(R.i < R.roles.length) impShowPass(); else impDiscuss();
+}
+
+/* relógio da discussão */
+var clk = {left:0, t:null};
+function impClockPaint(){ var s=Math.max(0,clk.left); $('imp-clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); $('imp-clock').classList.toggle('low', s<=10 && s>0 && !!clk.t); }
+function impClockStop(){ if(clk.t){ clearInterval(clk.t); clk.t=null; } }
+function impClockReset(){ impClockStop(); clk.left=imp.timer; $('imp-clock-btn').textContent='▶ Iniciar'; impClockPaint(); }
+function impClockToggle(){
+  if(clk.t){ impClockStop(); $('imp-clock-btn').textContent='▶ Continuar'; impClockPaint(); return; }
+  if(clk.left<=0) clk.left=imp.timer;
+  sfx.go(); $('imp-clock-btn').textContent='⏸ Pausar';
+  clk.t = setInterval(function(){
+    clk.left--; if(clk.left<=5 && clk.left>0) sfx.tick();
+    if(clk.left<=0){ impClockStop(); sfx.alarm(); buzz([200,100,200]); $('imp-clock-btn').textContent='▶ Iniciar'; $('imp-clock').textContent='Tempo!'; return; }
+    impClockPaint();
+  },1000);
+}
+function impDiscuss(){
+  $('imp-starter').textContent = R.starter;
+  $('imp-timer-card').classList.toggle('hidden', !imp.timer);
+  impClockReset(); sfx.ready && sfx.ready(); go('imp-discuss');
+}
+function impToVote(){
+  impClockStop();
+  var v=$('imp-vote-list'); v.textContent='';
+  R.roles.forEach(function(r){ var b=el('button',null,r.name); b.type='button'; b.onclick=function(){ impVerdict(r); }; v.appendChild(b); });
+  var n=el('button','none','Ninguém / empate'); n.type='button'; n.onclick=function(){ impVerdict(null); }; v.appendChild(n);
+  sfx.tap(); go('imp-vote');
+}
+function impVerdict(r){
+  R.voted = r; R.guessed=false;
+  var caught = r && r.imp;
+  $('imp-guess').classList.add('hidden'); $('imp-ver-go').classList.remove('hidden');
+  if(caught){
+    $('imp-ver-emoji').textContent='🎯';
+    $('imp-ver-title').textContent=r.name+' era impostor!';
+    $('imp-ver-text').textContent=pick(LINES.caught);
+    if(R.mode!=='dis'){
+      $('imp-guess-text').textContent = r.name+', qual era a palavra dos inocentes? Se acertar, rouba a vitória.';
+      $('imp-guess').classList.remove('hidden'); $('imp-ver-go').classList.add('hidden');
+    }
+    sfx.drum(); setTimeout(sfx.great, 600); confetti();
+  } else if(r){
+    $('imp-ver-emoji').textContent='😬';
+    $('imp-ver-title').textContent=r.name+' era inocente';
+    $('imp-ver-text').textContent=fill(pick(LINES.wrongVote),{n:r.name})+' O impostor venceu.';
+    sfx.drum(); setTimeout(sfx.sad, 600);
+  } else {
+    $('imp-ver-emoji').textContent='🤷';
+    $('imp-ver-title').textContent='Ninguém acusado';
+    $('imp-ver-text').textContent=pick(LINES.noVote);
+    sfx.sad();
+  }
+  buzz(60); go('imp-verdict');
+}
+function impGuess(ok){
+  R.guessed = ok;
+  $('imp-guess').classList.add('hidden'); $('imp-ver-go').classList.remove('hidden');
+  if(ok){ $('imp-ver-emoji').textContent='😱'; $('imp-ver-title').textContent='Virada!'; $('imp-ver-text').textContent=pick(LINES.stole); sfx.win(); }
+  else { $('imp-ver-text').textContent='Errou a palavra. Vitória dos inocentes!'; sfx.great(); }
+}
+function impResults(){
+  var gains = {};
+  var caught = R.voted && R.voted.imp;
+  R.roles.forEach(function(r){
+    var g=0;
+    if(caught && !R.guessed){ g = r.imp ? (r===R.voted?0:1) : 1; }
+    else if(caught && R.guessed){ g = r===R.voted ? 2 : 0; }
+    else { g = r.imp ? 2 : 0; }
+    gains[r.name]=g; impScore[r.name]=(impScore[r.name]||0)+g;
+  });
+  save('imp-score', impScore);
+  $('imp-res-theme').textContent = R.theme.emoji+' '+R.theme.name;
+  $('imp-res-title').textContent = (caught && !R.guessed) ? 'Vitória dos inocentes' : 'Vitória do impostor';
+  $('imp-res-inn').textContent = R.inn; $('imp-res-imp').textContent = R.mode==='dis' ? R.imp : (R.mode==='dica'?'(só o tema)':'(nada)');
+  var roles=$('imp-res-roles'); roles.textContent='';
+  R.roles.forEach(function(r){
+    var li=el('div','li'); li.appendChild(el('span','nm',r.name));
+    li.appendChild(el('span','tag '+(r.imp?'imp':'inn'), r.imp?'Impostor':'Inocente')); roles.appendChild(li);
+  });
+  impPaintScore(gains);
+  confetti(); sfx.win(); go('imp-results');
+}
+function impPaintScore(gains){
+  var box=$('imp-res-score'); box.textContent='';
+  var names = players.slice().sort(function(a,b){ return (impScore[b]||0)-(impScore[a]||0); });
+  var top = impScore[names[0]]||0;
+  names.forEach(function(n){
+    var li=el('div','li'+((impScore[n]||0)===top&&top>0?' lead1':''));
+    li.appendChild(el('span','nm',n));
+    var right=el('span'); right.appendChild(el('span','pts',String(impScore[n]||0)));
+    if(gains && gains[n]) right.appendChild(el('span','plus','+'+gains[n]));
+    li.appendChild(right); box.appendChild(li);
+  });
+}
+function impResetScore(){ if(confirm('Zerar o placar do Impostor?')){ impScore={}; save('imp-score',impScore); impPaintScore(null); } }
+
+/* ================================================================
+   ACERTE O TEMPO
+   ================================================================ */
+var DIFFS = [
+  {id:'facil', e:'🙂', t:'Fácil', d:'Alvos redondos de 3 a 10 segundos', min:3, max:10, dec:0},
+  {id:'medio', e:'😏', t:'Médio', d:'Décimos de segundo, de 2 a 15 segundos', min:2, max:15, dec:1},
+  {id:'dificil', e:'🔥', t:'Difícil', d:'Centésimos, até 25 segundos', min:2, max:25, dec:2}
+];
+var at = load('at', {diff:'medio', rounds:3, same:false, peek:false});
+var G = null;
+function atSave(){ save('at',at); }
+function atValidate(){
+  var w = players.length<2 ? 'Adicione pelo menos 2 jogadores.' : '';
+  $('at-warn').textContent=w; $('at-start').disabled=!!w;
+}
+function atRenderOptions(){
+  var box=$('at-diff'); box.textContent='';
+  DIFFS.forEach(function(x){
+    var b=el('button', at.diff===x.id?'on':''); b.type='button';
+    b.appendChild(el('span','e',x.e)); var s=el('span'); s.appendChild(document.createTextNode(x.t)); s.appendChild(el('small',null,x.d)); b.appendChild(s);
+    b.onclick=function(){ at.diff=x.id; sfx.tap(); atSave(); atRenderOptions(); };
+    box.appendChild(b);
+  });
+  $('at-rounds').textContent=at.rounds;
+  [['same','at-same'],['peek','at-peek']].forEach(function(p){ var b=$(p[1]); b.textContent=at[p[0]]?'Sim':'Não'; b.className=at[p[0]]?'on':''; });
+}
+function atSetRounds(d){ at.rounds=Math.min(10,Math.max(1,at.rounds+d)); sfx.tap(); atSave(); atRenderOptions(); }
+function atToggle(k){ at[k]=!at[k]; sfx.tap(); atSave(); atRenderOptions(); }
+function atDiff(){ return DIFFS.filter(function(x){ return x.id===at.diff; })[0]; }
+function atTarget(){ var d=atDiff(), f=Math.pow(10,d.dec); return Math.round((d.min+Math.random()*(d.max-d.min))*f)/f; }
+function atStart(){
+  if(players.length<2) return;
+  G = { order:players.slice(), round:0, i:0, scores:{}, best:{}, shared:null, running:false, t0:0, raf:null };
+  G.order.forEach(function(n){ G.scores[n]=0; G.best[n]=null; });
+  sfx.start(); atTurn();
+}
+function atReset(){ if(G){ G.running=false; if(G.raf) cancelAnimationFrame(G.raf); } }
+function atTurn(){
+  var d=atDiff();
+  if(G.i===0) G.shared = atTarget();
+  G.target = at.same ? G.shared : atTarget();
+  G.running=false;
+  $('at-round-lbl').textContent='Rodada '+(G.round+1)+' de '+at.rounds;
+  $('at-turn-of').textContent=(G.i+1)+'/'+G.order.length;
+  $('at-name').textContent=G.order[G.i];
+  $('at-target').firstChild.nodeValue = fmt(G.target, d.dec);
+  $('at-buzz').classList.remove('run'); $('at-buzz-b').textContent='VAI!'; $('at-buzz-s').textContent='toque para começar';
+  $('at-peek-v').textContent=''; go('at-turn');
+}
+function atBuzz(e){
+  if(e) e.preventDefault();
+  if(!G) return;
+  var now = performance.now();
+  if(!G.running){
+    G.running=true; G.t0=now;
+    $('at-buzz').classList.add('run'); $('at-buzz-b').textContent='PARA!'; $('at-buzz-s').textContent='quando achar que deu';
+    sfx.go(); buzz(30);
+    if(at.peek){ (function loop(){ if(!G||!G.running) return; var s=(performance.now()-G.t0)/1000; $('at-peek-v').textContent = s<1 ? fmt(s,2)+'s' : '?'; if(s<1.1) G.raf=requestAnimationFrame(loop); })(); }
+    else $('at-peek-v').textContent='🤫 contando…';
+    return;
+  }
+  if(now - G.t0 < 250) return; // evita toque duplo acidental
+  G.running=false; if(G.raf) cancelAnimationFrame(G.raf);
+  sfx.stop(); buzz(50);
+  atResult((now - G.t0)/1000);
+}
+function atResult(got){
+  var d=atDiff(), name=G.order[G.i], diff=got-G.target, abs=Math.abs(diff);
+  var pts = Math.max(0, Math.round(100*(1 - (abs/G.target)*4)));
+  if(abs<=0.02) pts=100;
+  G.scores[name]+=pts;
+  if(!G.best[name] || abs<G.best[name].abs) G.best[name]={abs:abs};
+  var cls, e, title, q;
+  if(pts>=97){ cls='g'; e='🤯'; title='Perfeito!'; q=pick(LINES.perfect); sfx.great(); confetti(); }
+  else if(pts>=85){ cls='g'; e='🎯'; title='Na mosca!'; q=pick(LINES.great); sfx.great(); }
+  else if(pts>=55){ cls='o'; e='😅'; title='Quase!'; q=pick(LINES.ok); sfx.ok(); }
+  else { cls='m'; e= diff<0?'🏃':'🐢'; title= diff<0?'Cedo demais':'Tarde demais'; q = pts===0 ? pick(LINES.wild) : pick(diff<0?LINES.early:LINES.late); sfx.miss(); }
+  $('at-res-name').textContent=name;
+  $('at-res-card').className='score-card mt8 '+cls;
+  $('at-res-e').textContent=e; $('at-res-title').textContent=title; $('at-res-quip').textContent=q;
+  $('at-res-target').textContent=fmt(G.target,d.dec)+'s';
+  $('at-res-got').textContent=fmt(got,2)+'s';
+  $('at-res-pts').textContent='+'+pts;
+  var lastP = G.i===G.order.length-1, lastR = G.round===at.rounds-1;
+  $('at-res-next').textContent = lastP ? (lastR?'Ver resultado final 🏆':'Ver parcial da rodada') : 'Passar para '+G.order[G.i+1];
+  go('at-res');
+}
+function atRanked(){ return G.order.slice().sort(function(a,b){ return G.scores[b]-G.scores[a]; }); }
+function atList(box){
+  box.textContent='';
+  var rk=atRanked(), top=G.scores[rk[0]];
+  rk.forEach(function(n,i){
+    var li=el('div','li'+(G.scores[n]===top&&top>0?' lead1':''));
+    li.appendChild(el('span','nm',(i+1)+'º  '+n)); li.appendChild(el('span','pts',G.scores[n]+' pts')); box.appendChild(li);
+  });
+}
+function atNext(){
+  sfx.tap();
+  if(G.i < G.order.length-1){ G.i++; atTurn(); return; }
+  if(G.round < at.rounds-1){
+    $('at-rd-k').textContent='Fim da rodada '+(G.round+1)+' de '+at.rounds;
+    var lead=atRanked()[0];
+    $('at-rd-title').textContent=lead+' está na frente';
+    $('at-rd-best').textContent='Faltam '+(at.rounds-G.round-1)+(at.rounds-G.round-1===1?' rodada.':' rodadas. Ainda dá pra virar!');
+    atList($('at-rd-list')); go('at-round'); return;
+  }
+  atFinal();
+}
+function atNextRound(){ G.round++; G.i=0; atTurn(); }
+function atFinal(){
+  var rk=atRanked();
+  $('at-fin-title').textContent = (rk.length>1 && G.scores[rk[0]]===G.scores[rk[1]]) ? 'Empate no topo!' : rk[0]+' manda no tempo!';
+  var pod=$('at-podium'); pod.textContent='';
+  [[1,'p2','🥈'],[0,'p1','🥇'],[2,'p3','🥉']].forEach(function(x){
+    var n=rk[x[0]]; var d=el('div',x[1]);
+    if(n){ d.appendChild(el('span','m',x[2])); d.appendChild(el('span','n',n)); d.appendChild(el('span','s',String(G.scores[n]))); }
+    else d.style.visibility='hidden';
+    pod.appendChild(d);
+  });
+  atList($('at-fin-list'));
+  sfx.win(); confetti(); go('at-final');
+}
+
+/* ================================================================
+   INSTALAR (PWA)
+   ================================================================ */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; });
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; return; }
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios ? 'No iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".'
+            : 'No menu do navegador (⋮), toque em "Instalar app" ou "Adicionar à tela inicial".');
+}
+if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) $('install-btn').classList.add('hidden');
+if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
+
+/* ================================================================
+   ADSENSE: só mostra o rodapé se um anúncio carregar
+   ================================================================ */
+(function(){
+  try{
+    (window.adsbygoogle=window.adsbygoogle||[]).push({});
+    var ad=document.querySelector('#ad-footer ins');
+    if(ad && 'MutationObserver' in window){
+      var ob=new MutationObserver(function(){ if(ad.getAttribute('data-ad-status')==='filled'){ $('ad-footer').style.display='flex'; ob.disconnect(); } });
+      ob.observe(ad,{attributes:true});
+    }
+  }catch(e){}
+})();
+
+/* ================================================================
+   INÍCIO
+   ================================================================ */
+impRenderOptions(); atRenderOptions(); renderRosters();
+</script>
+</body>
+</html>
