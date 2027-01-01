@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Joguemos — jogos de festa para jogar com os amigos</title>
-<meta name="description" content="Impostor, Acerte o Tempo e mais jogos de festa grátis. Abre no celular, passa de mão em mão e pronto. Sem instalar nada.">
+<meta name="description" content="Impostor, Acerte o Tempo e sorteador de bingo grátis. Abre no celular, junta a galera e pronto. Sem instalar nada.">
 <meta property="og:title" content="Joguemos — jogos de festa no celular">
-<meta property="og:description" content="Impostor, Acerte o Tempo e mais. Grátis, sem instalar nada: um celular passa de mão em mão.">
+<meta property="og:description" content="Impostor, Acerte o Tempo e sorteador de bingo. Grátis, sem instalar nada.">
 <meta property="og:url" content="https://joguemos.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://joguemos.com.br/og-image.png">
@@ -63,6 +63,13 @@
       <div class="meta"><span>2–20 pessoas</span><span>5 min</span><span>3 dificuldades</span></div>
       <span class="go">→</span>
     </button>
+    <button class="game bg" onclick="openGame('bg')">
+      <span class="art" aria-hidden="true"><span class="ball"><span class="in"><i>B</i><b>12</b></span></span></span>
+      <h3 class="display">Bingo</h3>
+      <p>O celular sorteia e canta as bolas. Vocês só marcam as cartelas.</p>
+      <div class="meta"><span>75 ou 90 bolas</span><span>fala os números</span></div>
+      <span class="go">→</span>
+    </button>
   </div>
 
   <div class="card mt32">
@@ -85,7 +92,7 @@
 
   <div class="mt24"><button class="btn white small" id="install-btn" onclick="installApp()">📲 Instalar no celular</button></div>
   <p class="foot">joguemos.com.br · feito no Brasil</p>
-  <nav class="foot-links"><a href="/regras/impostor/">Regras do Impostor</a><a href="/regras/acerte-o-tempo/">Regras do Acerte o Tempo</a><a href="/privacidade/">Privacidade</a></nav>
+  <nav class="foot-links"><a href="/regras/impostor/">Regras do Impostor</a><a href="/regras/acerte-o-tempo/">Regras do Acerte o Tempo</a><a href="/regras/bingo/">Como usar o Bingo</a><a href="/privacidade/">Privacidade</a></nav>
 </section>
 
 <!-- =============== IMPOSTOR: SETUP =============== -->
@@ -294,6 +301,73 @@
   <div class="mt24"><button class="btn" onclick="atStart()">Jogar de novo ⏱️</button><button class="btn white" onclick="shareResult('at')">Compartilhar resultado</button><button class="btn white" onclick="go('at-setup')">Mudar jogadores ou opções</button></div>
 </section>
 
+<!-- =============== BINGO: SETUP =============== -->
+<section class="screen" id="bg-setup" data-game="bg">
+  <span class="kicker">Bingo</span>
+  <h2>Cartela na mão?</h2>
+  <p class="lead mt8">Aqui o celular faz o papel do globo: sorteia, canta a bola e guarda tudo o que já saiu.</p>
+  <button class="link" onclick="showTutorial('bg')">Como usar?</button>
+
+  <div class="card mt16 hidden" id="bg-resume">
+    <div class="opt-title">Tem um bingo em andamento</div>
+    <p class="opt-desc" id="bg-resume-txt"></p>
+    <div class="mt12"><button class="btn small" onclick="bgResume()">Continuar de onde parou</button></div>
+  </div>
+
+  <div class="card mt16">
+    <div class="label">Qual é a cartela?</div>
+    <div class="seg list" id="bg-type"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Ritmo do sorteio</div>
+    <div class="seg cols4" id="bg-pace"></div>
+    <p class="opt-desc mt12" id="bg-pace-desc"></p>
+    <div class="sep"></div>
+    <div class="row" onclick="bgToggleVoice()" style="cursor:pointer">
+      <div><div class="opt-title">Cantar os números</div><div class="opt-desc" id="bg-voice-desc">Uma voz fala cada bola em voz alta</div></div>
+      <div class="seg" style="flex:none"><button id="bg-voice" style="min-width:58px">Sim</button></div>
+    </div>
+  </div>
+
+  <div class="mt24"><button class="btn" id="bg-start" onclick="bgNew()">Começar o bingo</button></div>
+</section>
+
+<!-- =============== BINGO: SORTEIO =============== -->
+<section class="screen" id="bg-play" data-game="bg">
+  <div class="bg-cols">
+    <div class="bg-main">
+      <div class="row"><span class="kicker" style="margin:0" id="bg-kind">1 a 75</span><span class="muted" id="bg-count">0 de 75</span></div>
+      <div class="bg-stage"><div class="ball big" id="bg-ball"><span class="in"><i id="bg-ball-l"></i><b id="bg-ball-n">?</b></span></div></div>
+      <div class="sr" aria-live="assertive" id="bg-live"></div>
+      <div class="bg-last" id="bg-last"></div>
+      <div class="bg-bar" id="bg-bar"><i></i></div>
+      <button class="btn" id="bg-draw" onclick="bgMain()">Sortear</button>
+      <button class="btn white" onclick="bgToCheck()">Alguém gritou bingo!</button>
+    </div>
+    <div class="card bg-side">
+      <div class="label">Já saíram</div>
+      <div class="board" id="bg-board"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== BINGO: CONFERIR =============== -->
+<section class="screen" id="bg-check" data-game="bg">
+  <span class="kicker">Conferência</span>
+  <h2>Leia a cartela em voz alta</h2>
+  <p class="lead mt8">Toque em cada número que a pessoa marcou. Fica verde se saiu e vermelho se não saiu.</p>
+  <div class="card mt16"><div class="board check" id="bg-check-board"></div></div>
+  <p class="bg-status mt16" id="bg-status" aria-live="polite"></p>
+  <div class="mt16"><button class="btn" id="bg-ok" onclick="bgWin()">Valeu, é bingo! 🎉</button><button class="btn white" onclick="go('bg-play')">Voltar ao sorteio</button></div>
+</section>
+
+<!-- =============== BINGO: VITÓRIA =============== -->
+<section class="screen" id="bg-win" data-game="bg">
+  <div class="verdict"><span class="big">🏆</span><h2>BINGO!</h2><p class="lead" id="bg-win-txt"></p></div>
+  <div class="mt24"><button class="btn" id="bg-win-go" onclick="go('bg-play')">Continuar para o próximo prêmio</button><button class="btn white" onclick="shareResult('bg')">Compartilhar</button><button class="btn white" onclick="bgNew()">Começar outro bingo</button></div>
+</section>
+
 </main>
 
 <!-- tutorial -->
@@ -365,11 +439,15 @@ paintVol();
    ================================================================ */
 var current = 'home';
 var LOCKED = ['imp-pass','imp-reveal','imp-discuss','imp-forgot','imp-vote','imp-verdict','at-turn','at-res','at-round'];
-var BACK = { 'imp-setup':['home','Início'], 'at-setup':['home','Início'], 'imp-results':['imp-setup','Opções'], 'at-final':['at-setup','Opções'] };
+var BACK = { 'imp-setup':['home','Início'], 'at-setup':['home','Início'], 'imp-results':['imp-setup','Opções'], 'at-final':['at-setup','Opções'],
+  'bg-setup':['home','Início'], 'bg-play':['bg-setup','Opções'], 'bg-check':['bg-play','Sorteio'], 'bg-win':['bg-play','Sorteio'] };
 function go(id, fromPop){
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
   $(id).classList.add('active');
   current = id;
+  if(id!=='bg-play') bgPause();
+  if(id==='bg-setup') bgRenderOptions(); else if(id==='bg-play') bgPaint();
+  document.body.classList.toggle('wide', id==='bg-play');
   var locked = LOCKED.indexOf(id) !== -1;
   $('brand').classList.toggle('hidden', id!=='home');
   $('back').classList.toggle('hidden', id==='home');
@@ -467,13 +545,18 @@ var TUT = {
     'Na sua vez, veja o tempo alvo, por exemplo <b>7,4 segundos</b>.',
     'Aperte o botão grande e conte de cabeça. O cronômetro fica invisível.',
     'Aperte de novo quando achar que chegou no alvo. Quanto mais perto, mais pontos (até 100).',
-    'Ao fim das rodadas, quem somar mais pontos vence.' ]}
+    'Ao fim das rodadas, quem somar mais pontos vence.' ]},
+  bg: { title:'Como usar o Bingo', steps:[
+    'Cada pessoa precisa de uma <b>cartela de papel</b>. Veja se os números vão até 75 ou até 90 e escolha igual aqui.',
+    'Toque em <b>Sortear</b> a cada bola, ou deixe no automático. O celular fala o número.',
+    'Gritaram bingo? Toque em <b>Alguém gritou bingo!</b> e confira os números da cartela.',
+    'O sorteio fica salvo. Se fechar sem querer, é só voltar e continuar.' ]}
 };
 var tutGame = null;
 function showTutorial(g){
   tutGame = g;
   var s = $('tut-sheet'); s.textContent='';
-  s.style.setProperty('--game', g==='imp'?'var(--red)':'var(--yellow)');
+  s.style.setProperty('--game', {imp:'var(--red)',at:'var(--yellow)',bg:'var(--teal)'}[g]);
   s.appendChild(el('h2',null,TUT[g].title));
   var st = el('div','steps');
   TUT[g].steps.forEach(function(t,i){ var d=el('div'); d.appendChild(el('b','n',String(i+1))); var sp=el('span'); sp.innerHTML=t; d.appendChild(sp); st.appendChild(d); });
@@ -483,7 +566,7 @@ function showTutorial(g){
 }
 function closeTutorial(){ $('tut').classList.add('hidden'); if(tutGame){ var seen=load('seen',{}); seen[tutGame]=true; save('seen',seen); } }
 function openGame(g){
-  sfx.tap(); go(g==='imp'?'imp-setup':'at-setup');
+  sfx.tap(); go(g+'-setup');
   if(!load('seen',{})[g]) setTimeout(function(){ showTutorial(g); }, 250);
 }
 
@@ -846,6 +929,190 @@ function atFinal(){
 }
 
 /* ================================================================
+   BINGO
+   ================================================================ */
+var BG_TYPES = [
+  {n:75, t:'1 a 75, com as letras B-I-N-G-O', d:'Cartela 5 × 5, a mais comum em festa'},
+  {n:90, t:'1 a 90, só números', d:'Cartela comprida, com 3 linhas'}
+];
+var BG_PACES = [[0,'Manual'],[5,'5 s'],[8,'8 s'],[12,'12 s']];
+var BG_COLORS = ['#FF5D4A','#FFC530','#22C3B0','#8B6BFF','#FF86BE'];
+var BG_SAY = {B:'bê',I:'i',N:'ene',G:'gê',O:'ó'};
+var BG_DIG = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove'];
+var canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+var bg = load('bg', null) || {};
+bg = { n: bg.n===90?90:75, pace: [0,5,8,12].indexOf(bg.pace)!==-1?bg.pace:0, voice: bg.voice!==false };
+var B = bgLoadGame();                       // bingo em andamento: {n, out:[...]}
+var bgRun = {auto:false, t:null, roll:null}; // só na memória
+var bgMarks = {};
+
+function bgLoadGame(){
+  var g = load('bg-game', null);
+  if(!g || (g.n!==75 && g.n!==90) || !Array.isArray(g.out)) return null;
+  var out = g.out.filter(function(x,i,a){ return Number.isInteger(x) && x>=1 && x<=g.n && a.indexOf(x)===i; });
+  return {n:g.n, out:out};
+}
+function bgSave(){ save('bg', bg); }
+function bgLetter(x,n){ return n===75 ? 'BINGO'[Math.floor((x-1)/15)] : ''; }
+function bgColor(x,n){ return BG_COLORS[n===75 ? Math.floor((x-1)/15) : Math.floor((x-1)/10)%5]; }
+/* sorteio sem viés: descarta a sobra em vez de usar o resto da divisão direto */
+function bgRand(max){
+  if(!(window.crypto && crypto.getRandomValues)) return Math.floor(Math.random()*max);
+  var a = new Uint32Array(1), lim = Math.floor(4294967296/max)*max;
+  do{ crypto.getRandomValues(a); }while(a[0]>=lim);
+  return a[0]%max;
+}
+
+/* opções */
+function bgRenderOptions(){
+  var box=$('bg-type'); box.textContent='';
+  BG_TYPES.forEach(function(x){
+    var b=el('button', bg.n===x.n?'on':''); b.type='button'; b.setAttribute('aria-pressed', bg.n===x.n);
+    var o=el('span','ball mini'), q=el('span','in'); o.style.setProperty('--c', x.n===75?BG_COLORS[0]:BG_COLORS[3]); o.style.flex='none'; q.appendChild(el('b',null,String(x.n))); o.appendChild(q); b.appendChild(o);
+    var s=el('span'); s.appendChild(document.createTextNode(x.t)); s.appendChild(el('small',null,x.d)); b.appendChild(s);
+    b.onclick=function(){ bg.n=x.n; sfx.tap(); bgSave(); bgRenderOptions(); };
+    box.appendChild(b);
+  });
+  var pc=$('bg-pace'); pc.textContent='';
+  BG_PACES.forEach(function(p){
+    var b=el('button', bg.pace===p[0]?'on':'', p[1]); b.type='button'; b.setAttribute('aria-pressed', bg.pace===p[0]);
+    b.onclick=function(){ bg.pace=p[0]; sfx.tap(); bgSave(); bgRenderOptions(); };
+    pc.appendChild(b);
+  });
+  $('bg-pace-desc').textContent = bg.pace ? 'Uma bola nova a cada '+bg.pace+' segundos. Dá pra pausar quando quiser.' : 'Você toca no botão a cada bola.';
+  var v=$('bg-voice'); v.textContent=(canSpeak&&bg.voice)?'Sim':'Não'; v.className=(canSpeak&&bg.voice)?'on':'';
+  if(!canSpeak) $('bg-voice-desc').textContent='Este navegador não tem voz. Abra no Chrome ou no Safari para ouvir';
+  var live = B && B.out.length>0;
+  $('bg-resume').classList.toggle('hidden', !live);
+  if(live) $('bg-resume-txt').textContent = (B.out.length===1?'Saiu 1 bola':'Saíram '+B.out.length+' bolas')+' de '+B.n+'. A última foi '+bgName(B.out[B.out.length-1],B.n)+'.';
+  $('bg-start').textContent = live ? 'Começar outro do zero' : 'Começar o bingo';
+  $('bg-start').classList.toggle('white', !!live);
+}
+function bgToggleVoice(){ if(!canSpeak) return; bg.voice=!bg.voice; sfx.tap(); bgSave(); bgRenderOptions(); }
+function bgName(x,n){ var l=bgLetter(x,n); return (l?l+' ':'')+x; }
+
+function bgNew(){
+  if(B && B.out.length && B.out.length<B.n && !confirm('Começar outro bingo? As '+B.out.length+' bolas que já saíram serão apagadas.')) return;
+  bgPause(); B={n:bg.n, out:[]}; save('bg-game',B); sfx.start(); go('bg-play');
+}
+function bgResume(){ sfx.tap(); go('bg-play'); }
+
+/* sorteio */
+function bgMain(){
+  if(!B || bgRun.roll) return;
+  if(!bg.pace){ bgDraw(); return; }
+  if(bgRun.auto){ bgPause(); sfx.tap(); bgPaint(); return; }
+  bgRun.auto=true; bgDraw();
+}
+function bgPause(){
+  bgRun.auto=false; clearTimeout(bgRun.t); bgRun.t=null;
+  if(bgRun.roll){ clearInterval(bgRun.roll); bgRun.roll=null; }
+  if(canSpeak) speechSynthesis.cancel();
+}
+function bgDraw(){
+  var left=[]; for(var i=1;i<=B.n;i++) if(B.out.indexOf(i)===-1) left.push(i);
+  if(!left.length){ bgPause(); bgPaint(); return; }
+  var x = left[bgRand(left.length)];
+  B.out.push(x); save('bg-game',B);       // salva na hora, antes da animação
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, k=0;
+  if(calm){ bgShow(x); return; }
+  $('bg-ball').classList.add('roll');
+  bgRun.roll = setInterval(function(){
+    if(++k>7){ clearInterval(bgRun.roll); bgRun.roll=null; bgShow(x); return; }
+    bgBall(pick(left)); sfx.tick();
+  },70);
+  bgButton();
+}
+function bgShow(x){
+  bgPaint(); sfx.reveal(); buzz(40); bgSpeak(x);
+  var b=$('bg-ball'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  $('bg-live').textContent = canSpeak&&bg.voice ? '' : bgName(x,B.n);
+  if(B.out.length>=B.n){ bgRun.auto=false; bgButton(); return; }
+  if(bgRun.auto){ bgBar(true); bgRun.t=setTimeout(bgDraw, bg.pace*1000); }
+}
+function bgSpeak(x){
+  if(!canSpeak || !bg.voice || muted || vol==0) return;
+  try{
+    var l=bgLetter(x,B.n), txt=(l?BG_SAY[l]+', ':'')+x+'.';
+    if(x>9) txt+=' '+String(x).split('').map(function(d){ return BG_DIG[+d]; }).join(', ')+'.';
+    var u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=.95; u.volume=Math.min(1,vol/70);
+    var vs=speechSynthesis.getVoices().filter(function(v){ return /^pt[-_]BR/i.test(v.lang); }); if(vs[0]) u.voice=vs[0];
+    if(speechSynthesis.speaking) speechSynthesis.cancel();
+    bgRun.u=u; speechSynthesis.speak(u);
+  }catch(e){}
+}
+function bgBall(x){
+  var b=$('bg-ball');
+  b.style.setProperty('--c', x?bgColor(x,B.n):'#FFFFFF');
+  $('bg-ball-l').textContent = x?bgLetter(x,B.n):''; $('bg-ball-n').textContent = x||'?';
+}
+function bgBar(on){
+  var i=$('bg-bar').firstElementChild; $('bg-bar').classList.toggle('hidden', !bg.pace);
+  i.style.animation='none'; void i.offsetWidth; i.style.animation = on ? 'drain '+bg.pace+'s linear forwards' : 'none';
+}
+function bgButton(){
+  var d=$('bg-draw'), end=B.out.length>=B.n && !bgRun.roll;
+  d.disabled=end;
+  d.textContent = end ? 'Todas as bolas já saíram' : !bg.pace ? (B.out.length?'Sortear próxima':'Sortear a primeira') : bgRun.auto ? '⏸ Pausar' : (B.out.length?'▶ Continuar sorteio':'▶ Iniciar sorteio');
+}
+function bgPaint(){
+  if(!B) return;
+  var out=B.out, last=out[out.length-1];
+  $('bg-ball').classList.remove('roll','pop'); bgBall(last);
+  $('bg-kind').textContent='1 a '+B.n; $('bg-count').textContent=out.length+' de '+B.n;
+  var box=$('bg-last'); box.textContent='';
+  out.slice(-6,-1).reverse().forEach(function(x){
+    var b=el('span','ball mini'); b.style.setProperty('--c',bgColor(x,B.n)); var i=el('span','in'); i.appendChild(el('b',null,String(x))); b.appendChild(i); box.appendChild(b);
+  });
+  if(out.length<2) box.appendChild(el('span','muted', out.length?'As bolas anteriores aparecem aqui':'Todo mundo com a cartela pronta?'));
+  bgBoard($('bg-board'), function(c,x){ if(out.indexOf(x)!==-1) c.className='on'+(x===last?' last':''); }, 'span');
+  bgBar(false); bgButton();
+}
+/* painel de números: 75 em cinco faixas (B-I-N-G-O), 90 em dezenas */
+function bgBoard(box, each, tag){
+  box.textContent=''; box.classList.toggle('n90', B.n===90);
+  var size = B.n===75?15:90;
+  for(var s=0;s<B.n;s+=size){
+    var row=el('div','brow'); if(B.n===75){ var h=el('b','bl','BINGO'[s/15]); h.style.background=BG_COLORS[s/15]; row.appendChild(h); }
+    var g=el('div','bnums');
+    for(var x=s+1;x<=s+size;x++){ var c=el(tag,null,String(x)); if(tag==='button') c.type='button'; c.style.setProperty('--c',bgColor(x,B.n)); each(c,x); g.appendChild(c); }
+    row.appendChild(g); box.appendChild(row);
+  }
+}
+
+/* conferência da cartela */
+function bgToCheck(){
+  if(!B) return;
+  if(!B.out.length){ alert('Ainda não saiu nenhuma bola.'); return; }
+  bgPause(); bgMarks={}; sfx.tap();
+  bgBoard($('bg-check-board'), function(c,x){
+    c.onclick=function(){
+      if(bgMarks[x]) delete bgMarks[x]; else bgMarks[x]=true;
+      var hit=B.out.indexOf(x)!==-1;
+      c.className = bgMarks[x] ? (hit?'yes':'no') : ''; c.setAttribute('aria-label', x+(bgMarks[x]?(hit?', saiu':', não saiu'):''));
+      if(bgMarks[x]){ if(hit) sfx.pop(); else { sfx.stop(); buzz(80); } }
+      bgStatus();
+    };
+  }, 'button');
+  bgStatus(); go('bg-check');
+}
+function bgStatus(){
+  var ks=Object.keys(bgMarks).map(Number), bad=ks.filter(function(x){ return B.out.indexOf(x)===-1; });
+  var s=$('bg-status');
+  s.className='bg-status mt16'+(bad.length?' bad':ks.length?' good':'');
+  s.textContent = !ks.length ? 'Nenhum número conferido ainda.'
+    : bad.length ? (bad.length===1?'O '+bad[0]+' não saiu.':'Não saíram: '+bad.join(', ')+'.')
+    : ks.length===1 ? '1 número conferido, e saiu.' : ks.length+' números conferidos, todos saíram.';
+  $('bg-ok').disabled = !ks.length || !!bad.length;
+}
+function bgWin(){
+  $('bg-win-txt').textContent='Saiu na '+B.out.length+'ª bola. Parabéns pra quem ganhou!';
+  $('bg-win-go').classList.toggle('hidden', B.out.length>=B.n);
+  sfx.win(); buzz([80,60,160]); confetti(); go('bg-win');
+}
+document.addEventListener('visibilitychange', function(){ if(document.hidden && bgRun.auto){ bgPause(); bgPaint(); } });
+
+/* ================================================================
    COMPARTILHAR RESULTADO
    ================================================================ */
 function shareResult(game){
@@ -855,11 +1122,13 @@ function shareResult(game){
     var caught = R && R.voted && R.voted.imp && !R.guessed;
     text = (caught ? 'A galera pegou o impostor' : 'O impostor enganou todo mundo') + ' no Joguemos! 🕵️ '
          + (top && impScore[top] ? top+' lidera com '+impScore[top]+' pontos. ' : '') + 'Joga com a gente:';
+  } else if(game==='bg'){
+    text = '🏆 Deu bingo na '+B.out.length+'ª bola! Sorteador de bingo grátis, que canta os números:';
   } else {
     var rk = atRanked();
     text = '⏱️ '+rk[0]+' venceu o Acerte o Tempo com '+G.scores[rk[0]]+' pontos. Tem relógio na cabeça? Tenta bater:';
   }
-  var url = 'https://joguemos.com.br/';
+  var url = 'https://joguemos.com.br/'+(game==='bg'?'?jogo=bingo':'');
   sfx.tap();
   if(navigator.share){ navigator.share({title:'Joguemos', text:text, url:url}).catch(function(){}); }
   else { window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url), '_blank', 'noopener'); }
@@ -899,7 +1168,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEven
 impRenderOptions(); atRenderOptions(); renderRosters();
 $('pairs-count').textContent = THEMES.reduce(function(s,t){ return s+t.pairs.length; },0)+' pares · '+THEMES.length+' temas';
 (function(){ try{ var j=new URLSearchParams(location.search).get('jogo');
-  if(j==='impostor') openGame('imp'); else if(j==='tempo') openGame('at');
+  if(j==='impostor') openGame('imp'); else if(j==='tempo') openGame('at'); else if(j==='bingo') openGame('bg');
   if(j) history.replaceState({s:current},'','/'); }catch(e){} })();
 </script>
 </body>
